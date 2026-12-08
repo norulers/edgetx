@@ -150,12 +150,13 @@
 #define TR_AUX_SERIAL_MODES_9          "Ladenie"
 #define TR_AUX_SERIAL_MODES_10         "SpaceMouse"
 #define TR_AUX_SERIAL_MODES_11         "Externý modul"
+#define TR_GLOBAL                      "Globálny"
 #define TR_AUX_SERIAL_MODES_12         "Konfig. aplikácie"
 #define TR_SWTYPES_1                   "Žiadny"
 #define TR_SWTYPES_2                   "Bez aretácie"
 #define TR_SWTYPES_3                   "2-polohový"
 #define TR_SWTYPES_4                   "3-polohový"
-#define TR_SWTYPES_5                   "Globálny"
+#define TR_SWTYPES_5                   TR_GLOBAL
 #define TR_POTTYPES_1                  "Žiadny"
 #define TR_POTTYPES_2                  TR("Pot","Potenciometer")
 #define TR_POTTYPES_3                  TR("Pot s aret.","Pot s aretáciou")
@@ -174,6 +175,11 @@
 #define TR_USBMODES_2                  TR("Joyst","Joystick")
 #define TR_USBMODES_3                  TR("SDkarta","Úložisko")
 #define TR_USBMODES_4                  "Serial"
+#define TR_MODEL_USBMODES_1            TR_GLOBAL
+#define TR_MODEL_USBMODES_2            TR_USBMODES_1
+#define TR_MODEL_USBMODES_3            TR_USBMODES_2
+#define TR_MODEL_USBMODES_4            TR_USBMODES_3
+#define TR_MODEL_USBMODES_5            TR_USBMODES_4
 #define TR_JACK_MODES_1                "Spýtať"
 #define TR_JACK_MODES_2                "Audio"
 #define TR_JACK_MODES_3                "Trenér"
@@ -375,6 +381,7 @@
 
 #define TR_IMU_VSRCRAW_1               "TltX"
 #define TR_IMU_VSRCRAW_2               "TltY"
+#define TR_IMU_VSRCRAW_3               "Accl"
 
 #define TR_CYC_VSRCRAW_1               "CYC1"
 #define TR_CYC_VSRCRAW_2               "CYC2"
@@ -828,6 +835,11 @@
 #define TR_BATTERY_RANGE               TR("Ukazovateľ bat.", "Ukazovateľ batérie")
 #define TR_BATTERYCHARGING             "Nabíjanie..."
 #define TR_BATTERYFULL                 "Batéria nabitá"
+#define TR_CHARGE_DETECTING            "Zisťovanie..."
+#define TR_CHARGE_TOPPING_OFF          "Dobíjanie..."
+#define TR_CHARGE_NOT_CHARGING         "Nenabíja sa"
+#define TR_PRESS_RTN_TO_CLOSE          "Stlač RTN pre zatvorenie"
+#define TR_PRESS_RTN_TO_POWER_OFF      "Stlač RTN pre vypnutie"
 #define TR_BATTERYNONE                 "Žiadna batéria!"
 #define TR_BATTERYWARNING              "Vybitá batéria"
 #define TR_INACTIVITYALARM             TR("Nečinnosť", "Nečinnosť rádia")
@@ -837,6 +849,9 @@
 #define TR_TRAINER_SHUTDOWN_ALARM      TR("Tréner vypnutý", "Kontrola trénera pri vypnutí")
 #define TR_MODEL_STILL_POWERED         "Model stále spustený"
 #define TR_TRAINER_STILL_CONNECTED     "Tréner stále pripojený"
+#define TR_TRAINER_JACK_MODE           "Trainer lead"
+#define TR_TRAINER_JACK_MODES_1        "Crossover"
+#define TR_TRAINER_JACK_MODES_2        "Standard"
 #define TR_USB_STILL_CONNECTED         "USB stále pripojené"
 #define TR_MODEL_SHUTDOWN              "Vypnúť?"
 #define TR_PRESS_ENTER_TO_CONFIRM      "Stlač ENTER pre potvrdenie"
@@ -930,13 +945,16 @@
 #define TR_CH                          "CH"
 #define TR_MODEL                       "MODEL"
 #define TR_FM                          TR_SFC_AIR("DM", "LR")
+#define TR_EEPROMLOWMEM                "EEPROM low mem"
 #define TR_PRESS_ANY_KEY_TO_SKIP       TR("\003Klávesa >>> preskočiť", "Klávesa >>> preskočiť")
 #define TR_THROTTLE_NOT_IDLE           TR("\003Páka plynu je pohnutá", "Páka plynu nie je na nule")
 #define TR_ALARMSDISABLED              "Alarmy sú zakázané"
 #define TR_PRESSANYKEY                 TR("\006Stlač klávesu", "Stač klávesu")
+#define TR_BADEEPROMDATA               "Bad EEprom data"
 #define TR_BAD_RADIO_DATA              "Chybajúce alebo poškodené dáta vysielača"
 #define TR_RADIO_DATA_RECOVERED        TR3(" Použitie zálohy dát TX","Použitie zálohy dát vysielača","Nastavenie vysielača bolo obnovené zo zálohy")
 #define TR_RADIO_DATA_UNRECOVERABLE    TR3("Neplatné nastavenie TX","Neplatné nastavenie vysielača", "Nie je možné načítať platné nastavenie vysielača")
+#define TR_EEPROMFORMATTING            "Formatting EEPROM"
 #define TR_STORAGE_FORMAT              "Príprava úložiska"
 #define TR_RADIO_SETUP                 "NASTAVENIE RÁDIA"
 #define TR_MENUVERSION                 "Verzie"
@@ -1001,6 +1019,8 @@
 #define TR_REPEAT_AT_ZERO              TR("Opak. na nule", "Opakovanie na nule")
 #define TR_BATT_CALIB                  "Kalib. bat."
 #define TR_VOLTAGE                     "Napätie"
+#define TR_MODULE_SENSOR_VOLTAGE       "Napätie"
+#define TR_MODULE_SENSOR_CURRENT       "Prúd"
 #define TR_SELECT_MODEL                "Vyber model"
 #define TR_SELECT_MODE                 "Vybrať mód"
 #define TR_CREATE_MODEL                "Nový model"
@@ -1012,6 +1032,7 @@
 #define TR_MOVE_DOWN                   "Posunúť dole"
 #define TR_ENTER_LABEL                 "Vložiť štítok"
 #define TR_LABELS                      "Štítky"
+#define TR_CURRENT_MODEL               "Current"
 #define TR_ACTIVE                      "Aktívny"
 #define TR_NEW                         "Nový"
 #define TR_NEW_LABEL                   "Nový štítok"
@@ -1030,7 +1051,6 @@
 #define TR_NO_FILES_ON_SD              "Žiadne súbory na SD karte!"
 #define TR_NO_SDCARD                   "Chýba SD karta"
 #define TR_WAITING_FOR_RX              "Čakám na RX..."
-#define TR_WAITING_FOR_TX              "Čakám na TX..."
 #define TR_WAITING_FOR_MODULE          TR("Čakanie modul", "Čakanie na modul...")
 #define TR_NO_TOOLS                    TR("Nie sú k dispozícii", "Žiadne nástroje k dispozícii")
 #define TR_NORMAL                      "Normálne"
@@ -1041,10 +1061,6 @@
 #define TR_FLEX_868                    "Flex 868MHz"
 #define TR_16CH_WITHOUT_TELEMETRY      TR("16k bez telem.", "16k bez telemetrie")
 #define TR_16CH_WITH_TELEMETRY         TR("16k s telem.", "16k s telemetriou")
-#define TR_EXT_ANTENNA                 "Ext. anténa"
-#define TR_PIN                         "Pin"
-#define TR_UPDATE_RX_OPTIONS           "Uložiť nastavenie?"
-#define TR_UPDATE_TX_OPTIONS           "Uložiť nastavenie?"
 #define TR_MODULES_RX_VERSION          BUTTON("Verzia modulu a RX")
 #define TR_SHOW_MIXER_MONITORS         "Zobraziť monitor mixov"
 #define TR_MENU_MODULES_RX_VERSION     "Verzia modulu a RX"
@@ -1053,11 +1069,7 @@
 #define TR_STICKS_POTS_SLIDERS         "Os/Pot/Ťahový"
 #define TR_RF_PROTOCOL                 "RF Protokol"
 #define TR_MODULE_OPTIONS              "Možnosti modulu"
-#define TR_POWER                       "Výkon"
-#define TR_NO_TX_OPTIONS               "Žiadne možnosti"
 #define TR_RTC_BATT                    "RTC Bat"
-#define TR_POWER_METER_EXT             "Merač výkonu (EXT)"
-#define TR_POWER_METER_INT             "Merač výkonu (INT)"
 #define TR_SPECTRUM_ANALYSER_EXT       "Spektrálny an. (EXT)"
 #define TR_SPECTRUM_ANALYSER_INT       "Spektrálny an. (INT)"
 #define TR_GHOST_MODULE_CONFIG         "Ghost module config"
@@ -1146,12 +1158,14 @@
 #define TR_ASK_OVERWRITE               "Chcete prepísať?"
 
 #define TR_BLUETOOTH                   "Bluetooth"
+#define TR_BLUETOOTH_DISC              "Discover"
 #define TR_BLUETOOTH_INIT              "Init"
 #define TR_BLUETOOTH_DIST_ADDR         "Vzdial. adr"
 #define TR_BLUETOOTH_LOCAL_ADDR        "Lokál. adr"
 #define TR_BLUETOOTH_PIN_CODE          TR("PIN kód", "PIN kód")
 #define TR_BLUETOOTH_NODEVICES         "Nebolo nájdené žiadne zariadenie"
 #define TR_BLUETOOTH_SCANNING          "Skenovanie..."
+#define TR_BLUETOOTH_BAUDRATE          "BT Baudrate"
 #define TR_BLUETOOTH_MODES_1           "---"
 #define TR_BLUETOOTH_MODES_2           "Telemetria"
 #define TR_BLUETOOTH_MODES_3           "Trenér  "
@@ -1208,9 +1222,6 @@
 #define TR_INTERNALRF                  "Interný RF modul"
 #define TR_INTERNAL_MODULE             "Interný modul"
 #define TR_EXTERNAL_MODULE             "Externý modul"
-#define TR_EDGETX_UPGRADE_REQUIRED     TR("Aktualizujte EdgeTX", "Vyžadovaná aktualizácia EdgeTX")
-#define TR_TELEMETRY_DISABLED          "Telem. zakázaná"
-#define TR_MORE_OPTIONS_AVAILABLE      TR("Viac možností", "Viac dostupných možností")
 #define TR_EXTERNALRF                  "Externý RF modul"
 #define TR_FAILSAFE                    TR("Failsafe", "Mód Failsafe")
 #define TR_FAILSAFESET                 "NASTAVENIE FAILSAFE"
@@ -1221,9 +1232,6 @@
 #define TR_NONE                        "Nič"
 #define TR_NONE_UPPERCASE              "NIČ"
 #define TR_MENUSENSOR                  "SENZOR"
-#define TR_POWERMETER_PEAK             "Špička"
-#define TR_POWERMETER_POWER            "Výkon"
-#define TR_POWERMETER_ATTN             "Útlm"
 #define TR_POWERMETER_FREQ             "Frek."
 #define TR_MENUTOOLS                   "NÁSTROJE"
 #define TR_MIC_RECORDER                "Záznam mikrofónu"
@@ -1242,7 +1250,6 @@
 #define TR_TURN_OFF_RECEIVER           "Vypnite prijímač"
 #define TR_STOPPING                    "Zastavujem..."
 #define TR_MENU_SPECTRUM_ANALYSER      "SPEKTRÁLNY ANALYZÁTOR"
-#define TR_MENU_POWER_METER            "MERAČ VÝKONU"
 #define TR_SENSOR                      "SENZOR"
 #define TR_COUNTRY_CODE                "Kód regiónu"
 #define TR_USBMODE                     "Režim USB"
@@ -1283,7 +1290,6 @@
 #define TR_BYTES                       "[B]"
 #define TR_MODULE_BIND                 BUTTON(TR("Bnd", "Párovať"))
 #define TR_MODULE_UNBIND               BUTTON("Zrušiť párovanie")
-#define TR_POWERMETER_ATTN_NEEDED     "Útlmový člen nutný!"
 #define TR_PXX2_SELECT_RX              "Vyber RX..."
 #define TR_PXX2_DEFAULT                "<východzí>"
 #define TR_BT_SELECT_DEVICE            "Vyberte zariadenie"
@@ -1299,7 +1305,6 @@
 #define TR_REGISTER                    BUTTON(TR("Reg", "Registrovať"))
 #define TR_MODULE_RANGE                BUTTON(TR("Rng", "Dosah"))
 #define TR_RANGE_TEST                  "Test dosahu"
-#define TR_RECEIVER_OPTIONS            TR("MOŽNOSTI RX", "MOŽNOSTI PRIJÍMAČE")
 #define TR_RESET_BTN                   BUTTON("Reset")
 #define TR_KEYS_BTN                    BUTTON(TR("SW","Prepínače"))
 #define TR_ANALOGS_BTN                 BUTTON(TR("Analog","Analógy"))
@@ -1312,7 +1317,7 @@
 #define TR_MODELIDUNIQUE               "ID je unikátne"
 #define TR_MODULE                      "Modul"
 #define TR_RX_NAME                     "Meno RX"
-#define TR_TELEMETRY_TYPE              TR("Typ", "Typ telemetrie")
+#define TR_TELEMETRY_TYPE              TR("Typ tel.", "Typ telemetrie")
 #define TR_TELEMETRY_SENSORS           "Senzory"
 #define TR_VALUE                       "Hodnota"
 #define TR_PERIOD                      "Perióda"
@@ -1324,12 +1329,11 @@
 #define TR_UNIT                        "Jednotky"
 #define TR_TELEMETRY_NEWSENSOR         "Pridať senzor ručne"
 #define TR_CHANNELRANGE                TR("Kanály", "Rozsah kanálov")
-#define TR_AFHDS3_RX_FREQ              TR("RX frek.", "RX frekvencia")
 #define TR_AFHDS3_ONE_TO_ONE_TELEMETRY TR("Unicast/Tel.", "Unicast/Telemetria")
 #define TR_AFHDS3_ONE_TO_MANY          "Multicast"
 #define TR_AFHDS3_ACTUAL_POWER         TR("Act. pow", "Aktuálny výkon")
-#define TR_AFHDS3_POWER_SOURCE         TR("Zdroj nap.", "Zdroj napájania")
 #define TR_IBUS2_SENSORS_MODE_ONLY     "Only in the iBUS2 mode can the sensors be set."
+#define TR_REGION                      "Oblasť"
 #define TR_ANTENNACONFIRM1             "Skutočne prepnúť?"
 #define TR_ANTENNA_MODES_1           "Interný"
 #define TR_ANTENNA_MODES_2           "Spýtať sa"
@@ -1442,6 +1446,7 @@
 // About screen
 #define TR_ABOUTUS                     "O nás"
 
+#define TR_CHR_HOUR                    'h'
 #define TR_CHR_INPUT                   "I"              // Values between A-I will work
 
 #define TR_BEEP_VOLUME                 "Upozornění"
@@ -1454,7 +1459,6 @@
 #define TR_OTA_UPDATE                  "Aktualizácia OTA..."
 #define TR_MODULE_RESET                "Reset modulu..."
 #define TR_UNSUPPORTED_RX              "Nepodporovaný RX"
-#define TR_OTA_UPDATE_ERROR            "Chyba aktualizácie"
 #define TR_DEVICE_RESET                "Reset zariadenia..."
 #define TR_ALTITUDE                    "Výška"
 #define TR_SCALE                       "Mierka"
@@ -1574,6 +1578,7 @@
 #define TR_VOICE_SWEDISH                "Švédčina"
 #define TR_VOICE_TAIWANESE              "Tchajwančina"
 #define TR_VOICE_JAPANESE               "Japončina"
+#define TR_VOICE_ARABIC                 "Arabčina"
 #define TR_VOICE_HEBREW                 "Hebrečina"
 #define TR_VOICE_UKRAINIAN              "Ukrainčina"
 #define TR_VOICE_KOREAN                 "Kórejčina"

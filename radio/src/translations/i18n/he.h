@@ -147,12 +147,13 @@
 #define TR_AUX_SERIAL_MODES_9          "ניפוי שגיאות"
 #define TR_AUX_SERIAL_MODES_10         "SpaceMouse"
 #define TR_AUX_SERIAL_MODES_11         "מודול חיצוני"
+#define TR_GLOBAL                      "גלובלי"
 #define TR_AUX_SERIAL_MODES_12         "הגדרות אפליקציה"
 #define TR_SWTYPES_1                   "ללא"
 #define TR_SWTYPES_2                   "החלפה"
 #define TR_SWTYPES_3                   "2POS"
 #define TR_SWTYPES_4                   "3POS"
-#define TR_SWTYPES_5                   "גלובלי"
+#define TR_SWTYPES_5                   TR_GLOBAL
 #define TR_POTTYPES_1                  "ללא"
 #define TR_POTTYPES_2                  "גלגלת"
 #define TR_POTTYPES_3                  TR("גלגלת עם נקישות", "גלגלת עם נקישות")
@@ -171,6 +172,11 @@
 #define TR_USBMODES_2                  TR("Joyst","חיבור משחק קבוע")
 #define TR_USBMODES_3                  TR("SDCard","העברת נתונים קבוע")
 #define TR_USBMODES_4                  "חיבור סיריילי קבוע"
+#define TR_MODEL_USBMODES_1            TR_GLOBAL
+#define TR_MODEL_USBMODES_2            TR_USBMODES_1
+#define TR_MODEL_USBMODES_3            TR_USBMODES_2
+#define TR_MODEL_USBMODES_4            TR_USBMODES_3
+#define TR_MODEL_USBMODES_5            TR_USBMODES_4
 #define TR_JACK_MODES_1                "שאל"
 #define TR_JACK_MODES_2                "סאונד"
 #define TR_JACK_MODES_3                "טריינר"
@@ -201,7 +207,7 @@
 #define TR_CURVE_TYPES_1               "סטנדרטי"
 #define TR_CURVE_TYPES_2               "עיצוב מיוחד"
 
-#define TR_ADCFILTERVALUES_1           "גלובלי"
+#define TR_ADCFILTERVALUES_1           TR_GLOBAL
 #define TR_ADCFILTERVALUES_2           "כבוי"
 #define TR_ADCFILTERVALUES_3           "דלוק"
 
@@ -350,7 +356,7 @@
 #define TR_HATSOPT_1                  "קיזוזים בלבד"
 #define TR_HATSOPT_2                  "ניווט בלבד"
 #define TR_HATSOPT_3                  "משולב"
-#define TR_HATSOPT_4                  "גלובלי"
+#define TR_HATSOPT_4                  TR_GLOBAL
 #define TR_HATSMODE_TRIMS             "מצב כובעונים: קיזוזים"
 #define TR_HATSMODE_KEYS              "מצב כובעונים: ניווט"
 #define TR_HATSMODE_KEYS_HELP          "Left side:\n"\
@@ -372,7 +378,7 @@
 
 #define TR_IMU_VSRCRAW_1             "TltX"
 #define TR_IMU_VSRCRAW_2             "TltY"
-
+#define TR_IMU_VSRCRAW_3             "Accl"
 #define TR_CYC_VSRCRAW_1             "CYC1"
 #define TR_CYC_VSRCRAW_2             "CYC2"
 #define TR_CYC_VSRCRAW_3             "CYC3"
@@ -552,6 +558,11 @@
 #define TR_BATTERY_RANGE               TR("Batt. range", "הטווח להתראת סוללה")
 #define TR_BATTERYCHARGING             "השלט מחובר להטענה..."
 #define TR_BATTERYFULL                 "סוללה מלאה"
+#define TR_CHARGE_DETECTING            "מזהה..."
+#define TR_CHARGE_TOPPING_OFF          "משלים טעינה..."
+#define TR_CHARGE_NOT_CHARGING         "לא בטעינה"
+#define TR_PRESS_RTN_TO_CLOSE          "לחץ RTN לסגירה"
+#define TR_PRESS_RTN_TO_POWER_OFF      "לחץ RTN לכיבוי"
 #define TR_BATTERYNONE                 "!אין"
 #define TR_BATTERYWARNING              "התראת סוללה חלשה"
 #define TR_INACTIVITYALARM             "התראת אי שימוש ממושכת"
@@ -561,6 +572,9 @@
 #define TR_TRAINER_SHUTDOWN_ALARM          TR("התראת טריינר", "בדוק חיבור טריינר")
 #define TR_MODEL_STILL_POWERED         "מודל עדיין פעיל"
 #define TR_TRAINER_STILL_CONNECTED     "מצב חניך עדיין מחובר"
+#define TR_TRAINER_JACK_MODE           "Trainer lead"
+#define TR_TRAINER_JACK_MODES_1        "Crossover"
+#define TR_TRAINER_JACK_MODES_2        "Standard"
 #define TR_USB_STILL_CONNECTED         "חיבור עדיין מחובר"
 #define TR_MODEL_SHUTDOWN              "?לכבות"
 #define TR_PRESS_ENTER_TO_CONFIRM      "לחץ אנטר לאישור"
@@ -652,13 +666,16 @@
 #define TR_CH                          "ערוץ "
 #define TR_MODEL                       "מודל"
 #define TR_FM                          TR_SFC_AIR("DM", "FM")
+#define TR_EEPROMLOWMEM                "EEPROM low mem"
 #define TR_PRESS_ANY_KEY_TO_SKIP       "לחץ על המסך או על כפתור"
 #define TR_THROTTLE_NOT_IDLE           "סטיק מצערת פתוח"
 #define TR_ALARMSDISABLED              "התראות בוטלו"
 #define TR_PRESSANYKEY                 TR("\010Press any Key", "Press any key")
+#define TR_BADEEPROMDATA               "Bad EEprom data"
 #define TR_BAD_RADIO_DATA              "נתוני שלט פגומים"
 #define TR_RADIO_DATA_RECOVERED        TR3("שוחזר מגיבוי", "משתמש בגיבוי הגדרות שלט", "הגדרות השלט שוחזרו מגיבוי")
 #define TR_RADIO_DATA_UNRECOVERABLE    TR3("הגדרות שלט שגויות", "הגדרות שלט לא תקינות", "לא ניתן לקרוא הגדרות שלט תקינות")
+#define TR_EEPROMFORMATTING            "Formatting EEPROM"
 #define TR_STORAGE_FORMAT              "הכנת אחסון"
 #define TR_RADIO_SETUP                 "הגדרות שלט ותצוגה"
 #define TR_MENUVERSION                 "גירסא"
@@ -715,12 +732,11 @@
 #define TR_MULTI_SERVOFREQ             TR("קצב סרוו", "קצב עדכון סרוו")
 #define TR_MULTI_MAX_THROW             TR("מהלך מקס.", "אפשר מהלך מקסימלי")
 #define TR_MULTI_RFCHAN                TR("ערוץ RF", "בחר ערוץ RF")
-#define TR_AFHDS3_RX_FREQ              TR("תדר RX", "תדר RX")
 #define TR_AFHDS3_ONE_TO_ONE_TELEMETRY TR("Unicast/Tel.", "Unicast/Telemetry")
 #define TR_AFHDS3_ONE_TO_MANY          "Multicast"
 #define TR_AFHDS3_ACTUAL_POWER         TR("עוצמה בפועל", "עוצמה בפועל")
-#define TR_AFHDS3_POWER_SOURCE         TR("מקור מתח", "מקור מתח")
 #define TR_IBUS2_SENSORS_MODE_ONLY     ".ניתן להגדיר חיישנים רק במצב iBUS2"
+#define TR_REGION                      "אזור"
 #define TR_GPS_COORDS_FORMAT           TR("קואורדינטות", "פורמט קואורדינטות")
 #define TR_VARIO                       TR("Vario", "הגדרות תדר")
 #define TR_PITCH_AT_ZERO               "תדר מינימלי"
@@ -728,6 +744,8 @@
 #define TR_REPEAT_AT_ZERO              "השהיית התראה"
 #define TR_BATT_CALIB                  TR("Batt. calib", "כיול מתח סוללה ידני")
 #define TR_VOLTAGE                     TR("מתח", "מקור מתח")
+#define TR_MODULE_SENSOR_VOLTAGE       "מתח"
+#define TR_MODULE_SENSOR_CURRENT       "זרם"
 #define TR_SELECT_MODEL                "בחירת מודל"
 #define TR_SELECT_MODE                 "בחירת מצב"
 #define TR_CREATE_MODEL                "יצירת מודל"
@@ -739,6 +757,7 @@
 #define TR_MOVE_DOWN                   "רד למטה"
 #define TR_ENTER_LABEL                 "הוספת תווית"
 #define TR_LABELS                      "תוויות"
+#define TR_CURRENT_MODEL               "Current"
 #define TR_ACTIVE                      "פעיל"
 #define TR_NEW                         "חדש"
 #define TR_NEW_LABEL                   "תווית חדשה"
@@ -757,7 +776,6 @@
 #define TR_NO_FILES_ON_SD              "!SD אין קבצים על"
 #define TR_NO_SDCARD                   "SD אין כרטיס"
 #define TR_WAITING_FOR_RX              "...ממתין ל-RX"
-#define TR_WAITING_FOR_TX              "...ממתין ל-TX"
 #define TR_WAITING_FOR_MODULE          TR("ממתין למודול", "...ממתין למודול")
 #define TR_NO_TOOLS                    "אין כלי זמין"
 #define TR_NORMAL                      "רגיל"
@@ -768,10 +786,6 @@
 #define TR_FLEX_868                    "Flex 868MHz"
 #define TR_16CH_WITHOUT_TELEMETRY      TR("16CH without telem.", "16CH without telemetry")
 #define TR_16CH_WITH_TELEMETRY         TR("16CH with telem.", "16CH with telemetry")
-#define TR_EXT_ANTENNA                 "אנטנה חיצונית"
-#define TR_PIN                         "Pin"
-#define TR_UPDATE_RX_OPTIONS           "? לעדכן אפשרויות RX"
-#define TR_UPDATE_TX_OPTIONS           "? לעדכן אפשרויות TX"
 #define TR_MODULES_RX_VERSION          BUTTON("מודולים / גרסת RX")
 #define TR_SHOW_MIXER_MONITORS         "הצג תצוגת מיקסים"
 #define TR_MENU_MODULES_RX_VERSION     "מודולים / גרסת RX"
@@ -780,11 +794,7 @@
 #define TR_STICKS_POTS_SLIDERS         "סטיקים/גלגלות/סליידרים"
 #define TR_RF_PROTOCOL                 "RF פרוטוקול"
 #define TR_MODULE_OPTIONS              "אפשרויות מודול"
-#define TR_POWER                       "עוצמה"
-#define TR_NO_TX_OPTIONS               "אין אפשרויות TX"
 #define TR_RTC_BATT                    "RTC סוללת פנימית"
-#define TR_POWER_METER_EXT             "מד הספק (חיצוני)"
-#define TR_POWER_METER_INT             "מד הספק (פנימי)"
 #define TR_SPECTRUM_ANALYSER_EXT       "ספקטרום (חיצוני)"
 #define TR_SPECTRUM_ANALYSER_INT       "ספקטרום (פנימי)"
 #define TR_GHOST_MODULE_CONFIG         "הגדרות מודול Ghost"
@@ -935,9 +945,6 @@
 #define TR_INTERNALRF                  "מודול פנימי"
 #define TR_INTERNAL_MODULE             TR("Int. module", "מודול פנימי")
 #define TR_EXTERNAL_MODULE             TR("Ext. module", "מודול חיצוני")
-#define TR_EDGETX_UPGRADE_REQUIRED     "נדרש עדכון EdgeTX"
-#define TR_TELEMETRY_DISABLED          "טלמטריה מושבתת"
-#define TR_MORE_OPTIONS_AVAILABLE      "אפשרויות נוספות זמינות"
 #define TR_EXTERNALRF                  "מודול חיצוני"
 #define TR_FAILSAFE                    TR("Failsafe", "הגדרת כשל קליטה")
 #define TR_FAILSAFESET                 "הגדרת כשל קליטה"
@@ -948,9 +955,6 @@
 #define TR_NONE                        "ללא"
 #define TR_NONE_UPPERCASE              "ללא"
 #define TR_MENUSENSOR                  "חיישן"
-#define TR_POWERMETER_PEAK             "שיא"
-#define TR_POWERMETER_POWER            "הספק"
-#define TR_POWERMETER_ATTN             "החלשה"
 #define TR_POWERMETER_FREQ             "תדר"
 #define TR_MENUTOOLS                   "כלים וסקריפטים"
 #define TR_MIC_RECORDER                "מקליט מיקרופון"
@@ -969,7 +973,6 @@
 #define TR_TURN_OFF_RECEIVER           "כיבוי מקלט"
 #define TR_STOPPING                    "...עוצר"
 #define TR_MENU_SPECTRUM_ANALYSER      "מנתח ספקטרום"
-#define TR_MENU_POWER_METER            "מד הספק"
 #define TR_SENSOR                      "חיישן"
 #define TR_COUNTRY_CODE                "קוד ארץ"
 #define TR_USBMODE                     "USB מצב"
@@ -1010,7 +1013,6 @@
 #define TR_BYTES                       "בייטים"
 #define TR_MODULE_BIND                 BUTTON(TR("Bnd", "צימוד"))
 #define TR_MODULE_UNBIND               BUTTON("בטל צימוד")
-#define TR_POWERMETER_ATTN_NEEDED     "נדרש מחליש אות"
 #define TR_PXX2_SELECT_RX              "בחר מקלט"
 #define TR_PXX2_DEFAULT                "<default>"
 #define TR_BT_SELECT_DEVICE            "בחר מכשיר"
@@ -1026,7 +1028,6 @@
 #define TR_REGISTER                    BUTTON(TR("רשום", "רישום"))
 #define TR_MODULE_RANGE                BUTTON(TR("Rng", "בדיקת טווח קליטה"))
 #define TR_RANGE_TEST                  "בדיקת טווח"
-#define TR_RECEIVER_OPTIONS            TR("אפשרויות מקלט", "אפשרויות מקלט")
 #define TR_RESET_BTN                   BUTTON("איפוס")
 #define TR_KEYS_BTN                    BUTTON("בדיקת מתגים")
 #define TR_ANALOGS_BTN                 BUTTON(TR("Anas", "בדיקת אנלוגיות"))
@@ -1039,7 +1040,7 @@
 #define TR_MODELIDUNIQUE               "מספר המקלט פנוי לשימוש"
 #define TR_MODULE                      "מודול"
 #define TR_RX_NAME                     "שם מקלט"
-#define TR_TELEMETRY_TYPE              TR("סוג", "סוג טלמטריה")
+#define TR_TELEMETRY_TYPE              TR("טלמטריה", "סוג טלמטריה")
 #define TR_TELEMETRY_SENSORS           "חיישנים"
 #define TR_VALUE                       "ערך"
 #define TR_PERIOD                      "פרק זמן"
@@ -1163,6 +1164,7 @@
 // About screen
 #define TR_ABOUTUS                     TR(" אודות ", "אודות")
 
+#define TR_CHR_HOUR                    'h'
 #define TR_CHR_INPUT                   "I"   // Values between A-I will work
 
 #define TR_BEEP_VOLUME                 "עוצמת ציפצוף"
@@ -1175,7 +1177,6 @@
 #define TR_OTA_UPDATE                  "...עדכון OTA"
 #define TR_MODULE_RESET                "...איפוס מודול"
 #define TR_UNSUPPORTED_RX              "מקלט לא נתמך"
-#define TR_OTA_UPDATE_ERROR            "שגיאת עדכון OTA"
 #define TR_DEVICE_RESET                "...איפוס התקן"
 #define TR_ALTITUDE                    "גובה"
 #define TR_SCALE                       "קנה מידה"
@@ -1294,6 +1295,7 @@
 #define TR_VOICE_SWEDISH                "שוודית"
 #define TR_VOICE_TAIWANESE              "טייוואנית"
 #define TR_VOICE_JAPANESE               "יפנית"
+#define TR_VOICE_ARABIC                 "ערבית"
 #define TR_VOICE_HEBREW                 "עברית"
 #define TR_VOICE_UKRAINIAN              "אוקראינית"
 #define TR_VOICE_KOREAN                 "קוריאנית"
@@ -1408,8 +1410,6 @@
 #define TR_LONG_PRESS             "לחיצה ארוכה"
 #define TR_OPEN_QUICK_MENU        "פתח תפריט מהיר"
 #define TR_QUICK_MENU_FAVORITES   "מועדפים בתפריט מהיר"
-
-// ── ELRS field name translations ──
 #define TR_ELRS_PACKET_RATE             "Packet Rate"
 #define TR_ELRS_TELEM_RATIO             "Telem Ratio"
 #define TR_ELRS_SWITCH_MODE             "Switch Mode"
@@ -1467,8 +1467,6 @@
 #define TR_ELRS_TIM_POWER               "Tim Power"
 #define TR_ELRS_TEAM_RACE               "Team Race"
 #define TR_ELRS_VERSION                 "Version"
-
-// ── ELRS parameter browser UI strings ──
 #define TR_ELRS_SEARCHING               "Searching..."
 #define TR_ELRS_CLOSE                   "Close"
 #define TR_ELRS_RELOAD                  "Reload"
@@ -1484,8 +1482,6 @@
 #define TR_ELRS_RUNNING                 "Running"
 #define TR_ELRS_WAITING                 "Waiting..."
 #define TR_ELRS_BACK                    "< Back"
-
-// Untranslated entries: English fallback (keep in sync with string_list.h)
 #define TR_ASSIGN_SPLASH                 "Splash screen"
 #define TR_WIZARD_GUIDE                  "Wizard Guide"
 #define TR_WIZARD_GUIDE_INFO             "Quickly create a new model using the wizard"

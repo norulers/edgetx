@@ -85,7 +85,6 @@
 #define TR_MAIN_VIEW_X                  "屏幕 "
 #define TR_MAIN_MENU_THEMES               "主題"
 #define TR_MAIN_MENU_APPS               "APP/LUA腳本"
-#undef  TR_MAIN_MENU_TOOLS
 #define TR_MAIN_MENU_TOOLS              "工具"
 #define TR_MENUHELISETUP               "直升機設置"
 #define TR_MENUFLIGHTMODES             TR_SFC_AIR("駕駛模式", "飛行模式設置")
@@ -145,12 +144,13 @@
 #define TR_AUX_SERIAL_MODES_9           "調試"
 #define TR_AUX_SERIAL_MODES_10          "SpaceMouse"
 #define TR_AUX_SERIAL_MODES_11          "外置發射"
+#define TR_GLOBAL                       "全局"
 #define TR_AUX_SERIAL_MODES_12          "上位機設定"
 #define TR_SWTYPES_1                    "無"
 #define TR_SWTYPES_2                    "回彈"
 #define TR_SWTYPES_3                    "2段"
 #define TR_SWTYPES_4                    "3段"
-#define TR_SWTYPES_5                    "全局"
+#define TR_SWTYPES_5                    TR_GLOBAL
 #define TR_POTTYPES_1                   "無"
 #define TR_POTTYPES_2                   "無中點旋鈕"
 #define TR_POTTYPES_3                   TR("中點旋鈕","有中點旋鈕")
@@ -169,6 +169,11 @@
 #define TR_USBMODES_2                   "遊戲柄"
 #define TR_USBMODES_3                   "U盤"
 #define TR_USBMODES_4                   "串行"
+#define TR_MODEL_USBMODES_1             TR_GLOBAL
+#define TR_MODEL_USBMODES_2             TR_USBMODES_1
+#define TR_MODEL_USBMODES_3             TR_USBMODES_2
+#define TR_MODEL_USBMODES_4             TR_USBMODES_3
+#define TR_MODEL_USBMODES_5             TR_USBMODES_4
 #define TR_JACK_MODES_1                 "詢問"
 #define TR_JACK_MODES_2                 "音頻"
 #define TR_JACK_MODES_3                 "教練"
@@ -199,7 +204,7 @@
 #define TR_CURVE_TYPES_1                "標準"
 #define TR_CURVE_TYPES_2                "自定義"
 
-#define TR_ADCFILTERVALUES_1            "全局"
+#define TR_ADCFILTERVALUES_1            TR_GLOBAL
 #define TR_ADCFILTERVALUES_2            "禁用"
 #define TR_ADCFILTERVALUES_3            "开启"
 
@@ -279,11 +284,6 @@
 #define TR_FUNCSOUNDS_15               TR("Crck","Crickt")
 #define TR_FUNCSOUNDS_16               TR("Alrm","AlmClk")
 
-#define LENGTH_UNIT_IMP                "ft"
-#define SPEED_UNIT_IMP                 "mph"
-#define LENGTH_UNIT_METR               "m"
-#define SPEED_UNIT_METR                "kmh"
-
 #define TR_VUNITSSYSTEM_1              "公制"
 #define TR_VUNITSSYSTEM_2              TR("英制","英制")
 #define TR_VTELEMUNIT_1                "-"
@@ -353,7 +353,7 @@
 #define TR_HATSOPT_1                   "微調"
 #define TR_HATSOPT_2                   "導航鍵"
 #define TR_HATSOPT_3                   "可切換"
-#define TR_HATSOPT_4                   "全局"
+#define TR_HATSOPT_4                   TR_GLOBAL
 #define TR_HATSMODE_TRIMS              "按鍵帽: 微調"
 #define TR_HATSMODE_KEYS               "按鍵帽: 導航鍵"
 #define TR_HATSMODE_KEYS_HELP          "左側按鍵帽:\n"\
@@ -375,6 +375,7 @@
 
 #define TR_IMU_VSRCRAW_1             "TltX"
 #define TR_IMU_VSRCRAW_2             "TltY"
+#define TR_IMU_VSRCRAW_3             "Accl"
 #define TR_CYC_VSRCRAW_1             "CYC1"
 #define TR_CYC_VSRCRAW_2             "CYC2"
 #define TR_CYC_VSRCRAW_3             "CYC3"
@@ -520,7 +521,6 @@
 #define TR_NOFREEEXPO                  "指數曲線已滿!"
 #define TR_NOFREEMIXER                 "混控數量已滿!"
 #define TR_SOURCE                      "輸入源"
-#undef  TR_SRC_BTN
 #define TR_SRC_BTN                     "輸入源"
 #define TR_WEIGHT                      "比例"
 #define TR_SIDE                        "單邊"
@@ -558,6 +558,11 @@
 #define TR_BATTERY_RANGE               TR("電壓範圍", "電壓測量範圍")
 #define TR_BATTERYCHARGING             "充電中..."
 #define TR_BATTERYFULL                 "電量已滿"
+#define TR_CHARGE_DETECTING            "偵測中..."
+#define TR_CHARGE_TOPPING_OFF          "補充充電中..."
+#define TR_CHARGE_NOT_CHARGING         "未充電"
+#define TR_PRESS_RTN_TO_CLOSE          "按RTN關閉"
+#define TR_PRESS_RTN_TO_POWER_OFF      "按RTN關機"
 #define TR_BATTERYNONE                 "空!"
 #define TR_BATTERYWARNING              "低電壓報警值"
 #define TR_INACTIVITYALARM             "長時間無操作"
@@ -567,6 +572,9 @@
 #define TR_TRAINER_SHUTDOWN_ALARM      TR("關機檢查教練", "關機時檢查教練信號")
 #define TR_MODEL_STILL_POWERED         "模型未斷電"
 #define TR_TRAINER_STILL_CONNECTED     "教練信號未斷開"
+#define TR_TRAINER_JACK_MODE           "Trainer lead"
+#define TR_TRAINER_JACK_MODES_1        "Crossover"
+#define TR_TRAINER_JACK_MODES_2        "Standard"
 #define TR_USB_STILL_CONNECTED         "USB未斷開"
 #define TR_MODEL_SHUTDOWN              "關機 ?"
 #define TR_PRESS_ENTER_TO_CONFIRM      "確認"
@@ -597,7 +605,6 @@
 #define TR_KEYS_UNLOCKED               "按鍵已解鎖"
 #define TR_TOUCH_ENABLED               "觸摸屏已啟用"
 #define TR_TOUCH_DISABLED              "觸摸屏已停用"
-
 #define TR_SPLASHSCREEN                "開機圖片"
 #define TR_PLAY_HELLO                  "開機語音"
 #define TR_PWR_ON_DELAY                "開機延遲"
@@ -730,12 +737,11 @@
 #define TR_MULTI_SERVOFREQ             TR("舵機頻率", "舵機更新頻率")
 #define TR_MULTI_MAX_THROW             TR("Max. Throw", "Enable max. throw")
 #define TR_MULTI_RFCHAN                TR("頻道", "選擇發射頻道")
-#define TR_AFHDS3_RX_FREQ              TR("RX freq.", "RX frequency")
 #define TR_AFHDS3_ONE_TO_ONE_TELEMETRY TR("Unicast/Tel.", "Unicast/Telemetry")
 #define TR_AFHDS3_ONE_TO_MANY          "Multicast"
 #define TR_AFHDS3_ACTUAL_POWER         TR("Act. pow", "Actual power")
-#define TR_AFHDS3_POWER_SOURCE         TR("Power src.", "Power source")
 #define TR_IBUS2_SENSORS_MODE_ONLY     "Only in the iBUS2 mode can the sensors be set."
+#define TR_REGION                      "地區"
 #define TR_FLYSKY_TELEMETRY            TR("FlySky RSSI #", "使用 FlySky RSSI 值無需重縮放")
 #define TR_GPS_COORDS_FORMAT           TR("方向角", "方向角格式")
 #define TR_VARIO                       TR("變化率", "高度變化率")
@@ -745,6 +751,8 @@
 #define TR_BATT_CALIB                  TR("電池校準", "電池電壓校準")
 #define TR_CURRENT_CALIB               "電流校準"
 #define TR_VOLTAGE                     TR("電壓源", "電壓來源")
+#define TR_MODULE_SENSOR_VOLTAGE       "電壓"
+#define TR_MODULE_SENSOR_CURRENT       "電流"
 #define TR_SELECT_MODEL                "選擇模型"
 #define TR_MODELS                      "個模型"
 #define TR_SELECT_MODE                 "選擇模式"
@@ -780,7 +788,6 @@
 #define TR_NO_FILES_ON_SD              "存儲卡中沒有文件!"
 #define TR_NO_SDCARD                   "存儲卡未安裝"
 #define TR_WAITING_FOR_RX              "等待接收機響應..."
-#define TR_WAITING_FOR_TX              "等待發射機響應..."
 #define TR_WAITING_FOR_MODULE          TR("等待模塊", "等待模塊響應...")
 #define TR_NO_TOOLS                    "無可用附加功能"
 #define TR_NORMAL                      "正常"
@@ -792,10 +799,6 @@
 #define TR_16CH_WITHOUT_TELEMETRY      TR("16CH關回傳", "16CH 禁用回傳")
 #define TR_16CH_WITH_TELEMETRY         TR("16CH開回傳", "16CH 開啟回傳")
 #define TR_8CH_WITH_TELEMETRY          TR("8CH開回傳", "8CH 開啟回傳")
-#define TR_EXT_ANTENNA                 "外置天線"
-#define TR_PIN                         "插針"
-#define TR_UPDATE_RX_OPTIONS           "是否升級接收機?"
-#define TR_UPDATE_TX_OPTIONS           "是否升級發射機?"
 #define TR_MODULES_RX_VERSION          BUTTON("模塊/接收機版本")
 #define TR_SHOW_MIXER_MONITORS         "顯示通道混控"
 #define TR_MENU_MODULES_RX_VERSION     "模塊/接收機版本"
@@ -805,11 +808,7 @@
 #define TR_PWM_STICKS_POTS_SLIDERS     "PWM搖桿(軸)/旋鈕/滑塊"
 #define TR_RF_PROTOCOL                 "發射協議"
 #define TR_MODULE_OPTIONS              "選項"
-#define TR_POWER                       "功率"
-#define TR_NO_TX_OPTIONS               "無發射機選項"
 #define TR_RTC_BATT                    "時間驅動電池電壓"
-#define TR_POWER_METER_EXT             "功率計 (外置)"
-#define TR_POWER_METER_INT             "功率計 (內置)"
 #define TR_SPECTRUM_ANALYSER_EXT       "頻譜儀 (外置)"
 #define TR_SPECTRUM_ANALYSER_INT       "頻譜儀 (內置)"
 #define TR_GHOST_MODULE_CONFIG         "Ghost module config"
@@ -978,9 +977,6 @@
 #define TR_INTERNALRF                  "內置發射"
 #define TR_INTERNAL_MODULE             TR("內置發射", "內置發射")
 #define TR_EXTERNAL_MODULE             TR("外置發射", "外置發射")
-#define TR_EDGETX_UPGRADE_REQUIRED     "EdgeTX需要升級"
-#define TR_TELEMETRY_DISABLED          "禁用回傳"
-#define TR_MORE_OPTIONS_AVAILABLE      "更多可用選項"
 #define TR_NO_MODULE_INFORMATION       "無模塊信息"
 #define TR_EXTERNALRF                  "外置發射"
 #define TR_FAILSAFE                    TR("失控保護", "失控保護模式")
@@ -992,9 +988,6 @@
 #define TR_NONE                        "無效"
 #define TR_NONE_UPPERCASE              "無效"
 #define TR_MENUSENSOR                  "傳感器"
-#define TR_POWERMETER_PEAK             "提取"
-#define TR_POWERMETER_POWER            "功率"
-#define TR_POWERMETER_ATTN             "衰減器"
 #define TR_POWERMETER_FREQ             "頻率"
 #define TR_MENUTOOLS                   "擴展工具"
 #define TR_MIC_RECORDER                "麥克風錄音"
@@ -1013,7 +1006,6 @@
 #define TR_TURN_OFF_RECEIVER           "請關閉接收機"
 #define TR_STOPPING                    "正在停止..."
 #define TR_MENU_SPECTRUM_ANALYSER      "頻譜儀"
-#define TR_MENU_POWER_METER            "功率計"
 #define TR_SENSOR                      "傳感器"
 #define TR_COUNTRY_CODE                "國別碼"
 #define TR_USBMODE                     "USB模式"
@@ -1056,7 +1048,6 @@
 #define TR_BYTES                       "bytes"
 #define TR_MODULE_BIND                 BUTTON(TR("對頻", "對頻"))
 #define TR_MODULE_UNBIND               BUTTON("解綁")
-#define TR_POWERMETER_ATTN_NEEDED     "需要串聯衰減器"
 #define TR_PXX2_SELECT_RX              "Select RX"
 #define TR_PXX2_DEFAULT                "<default>"
 #define TR_BT_SELECT_DEVICE            "選擇設備"
@@ -1072,7 +1063,6 @@
 #define TR_REGISTER                    BUTTON(TR("註冊", "註冊"))
 #define TR_MODULE_RANGE                BUTTON(TR("測距", "測距"))
 #define TR_RANGE_TEST                  "距離測試(低功率)"
-#define TR_RECEIVER_OPTIONS            TR("選項", "接收機選項")
 #define TR_RESET_BTN                   BUTTON("重啟")
 #define TR_DEBUG                       "Debug"
 #define TR_KEYS_BTN                    BUTTON("按鍵")
@@ -1088,7 +1078,7 @@
 #define TR_MODELIDUNIQUE               "ID is unique"
 #define TR_MODULE                      "模塊"
 #define TR_RX_NAME                     "接收機名稱"
-#define TR_TELEMETRY_TYPE              TR("類型", "回傳類型")
+#define TR_TELEMETRY_TYPE              TR("回傳", "回傳類型")
 #define TR_TELEMETRY_SENSORS           "傳感器"
 #define TR_VALUE                       "數值"
 #define TR_PERIOD                      "週期"
@@ -1230,7 +1220,6 @@
 #define TR_MODULE_RESET                "正在重啟模塊..."
 #define TR_UNKNOWN_RX                  "未知接收機"
 #define TR_UNSUPPORTED_RX              "不支持此接收機"
-#define TR_OTA_UPDATE_ERROR            "OTA 更新失敗"
 #define TR_DEVICE_RESET                "正在重啟設備..."
 #define TR_ALTITUDE                    "高度"
 #define TR_SCALE                       "比例"
@@ -1357,6 +1346,7 @@
 #define TR_VOICE_SWEDISH              "瑞典語"
 #define TR_VOICE_TAIWANESE            "中文-台灣國語"
 #define TR_VOICE_JAPANESE             "日文"
+#define TR_VOICE_ARABIC               "阿拉伯語"
 #define TR_VOICE_HEBREW               "希伯來語"
 #define TR_VOICE_UKRAINIAN            "烏克蘭語"
 #define TR_VOICE_KOREAN               "韓語"
@@ -1473,8 +1463,6 @@
 #define TR_LONG_PRESS             "長按"
 #define TR_OPEN_QUICK_MENU        "打開快捷選項"
 #define TR_QUICK_MENU_FAVORITES   "編輯快捷選項"
-
-// ── ELRS field name translations ──
 #define TR_ELRS_PACKET_RATE             "Packet Rate"
 #define TR_ELRS_TELEM_RATIO             "Telem Ratio"
 #define TR_ELRS_SWITCH_MODE             "Switch Mode"
@@ -1532,8 +1520,6 @@
 #define TR_ELRS_TIM_POWER               "Tim Power"
 #define TR_ELRS_TEAM_RACE               "Team Race"
 #define TR_ELRS_VERSION                 "Version"
-
-// ── ELRS parameter browser UI strings ──
 #define TR_ELRS_SEARCHING               "Searching..."
 #define TR_ELRS_CLOSE                   "Close"
 #define TR_ELRS_RELOAD                  "Reload"
@@ -1549,8 +1535,6 @@
 #define TR_ELRS_RUNNING                 "Running"
 #define TR_ELRS_WAITING                 "Waiting..."
 #define TR_ELRS_BACK                    "< Back"
-
-// Untranslated entries: English fallback (keep in sync with string_list.h)
 #define TR_WIZARD_GUIDE                  "Wizard Guide"
 #define TR_WIZARD_GUIDE_INFO             "Quickly create a new model using the wizard"
 #define TR_THIRD_PARTY_SCRIPT            "Third-party Script"
@@ -1704,3 +1688,5 @@
 #define TR_FACTORY_RESET_CLEAR_MODELS    "Clear All Models"
 #define TR_CONFIRM_CLEAR_SETTINGS        TR("Clear all settings?", "Erase all radio settings?")
 #define TR_CONFIRM_CLEAR_MODELS          TR("Clear all models?", "Erase all models?")
+
+#define NOVAFLY_THEME_LUA_CN      "。三專業兩久人仍令們會但你候先共再削勾匣即廠去受各四坐處如家少就層座得性慣我才擔損授掉舊朝權束槳槽每永由畫稍符第答簡結繞繪緒缺臂致識該越軟達返還閒際驟黑齒（），：？" 

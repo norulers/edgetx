@@ -49,8 +49,6 @@ static const lv_coord_t col_dsc[] = {LV_GRID_FR(30), LV_GRID_FR(40),
 
 #endif
 
-static const lv_coord_t row_dsc[] = {LV_GRID_CONTENT, LV_GRID_TEMPLATE_LAST};
-
 static void styleAnaDiagObject(lv_obj_t* obj)
 {
   if (lv_obj_check_type(obj, &lv_label_class)) {
@@ -73,7 +71,7 @@ class AnaViewWindow : public Window
  public:
   AnaViewWindow(Window* parent) :
       Window(parent, {0, 0, parent->width(), parent->height()}),
-      grid(col_dsc, row_dsc, PAD_ZERO)
+      grid(col_dsc, PAD_ZERO)
   {
     parent->padAll(PAD_ZERO);
     padAll(PAD_TINY);
@@ -117,15 +115,15 @@ class AnaViewWindow : public Window
 
       new StaticText(line, rect_t{}, s);
 
-      auto lbl = new DynamicNumber<int16_t>(line, rect_t{},
+      auto lbl = new DynamicNumber(DN_SIGNED, line, rect_t{},
           [=]() { return calibratedAnalogs[i] * 25 / 256; },
           COLOR_THEME_PRIMARY1_INDEX, RIGHT);
 
-      lbl = new DynamicNumber<int16_t>(line, rect_t{},
+      lbl = new DynamicNumber(DN_SIGNED, line, rect_t{},
           [=]() { return column3(i); }, COLOR_THEME_PRIMARY1_INDEX, RIGHT);
 
       if (column4size() > 0) {
-        lbl = new DynamicNumber<int16_t>(line, rect_t{},
+        lbl = new DynamicNumber(DN_SIGNED, line, rect_t{},
             [=]() { return column4(i); },
             COLOR_THEME_PRIMARY1_INDEX, (column4size() == 2) ? 0 : RIGHT,
             column4prefix());
@@ -142,7 +140,7 @@ class AnaViewWindow : public Window
       }
 
       if (column5size() > 0) {
-        lbl = new DynamicNumber<int16_t>(line, rect_t{}, [=]() { return column5(i); });
+        lbl = new DynamicNumber(DN_SIGNED, line, rect_t{}, [=]() { return column5(i); });
       } else {
         grid.nextCell();
       }
@@ -164,8 +162,8 @@ class AnaViewWindow : public Window
 
       grid.setColSpan(2);
       new StaticText(line, rect_t{}, "Tilt X");
-      grid.setColSpan(1);
-      new DynamicNumber<int16_t>(line, rect_t{},
+      grid.setColSpan(2);
+      new DynamicNumber(DN_SIGNED, line, rect_t{},
              [=]() { return gyroScaledX(); }, COLOR_THEME_PRIMARY1_INDEX, RIGHT);
 
       for (int i = 0; i < 3; i++) {grid.nextCell();}
@@ -175,9 +173,30 @@ class AnaViewWindow : public Window
 
       grid.setColSpan(2);
       new StaticText(line, rect_t{}, "Tilt Y");
-      grid.setColSpan(1);
-      new DynamicNumber<int16_t>(line, rect_t{},
+      grid.setColSpan(2);
+      new DynamicNumber(DN_SIGNED, line, rect_t{},
              [=]() { return gyroScaledY(); }, COLOR_THEME_PRIMARY1_INDEX, RIGHT);
+
+      if (imuHasGForce()) {
+        for (int i = 0; i < 3; i++) {grid.nextCell();}
+
+        line = newLine(grid);
+        lv_obj_set_style_pad_column(line->getLvObj(), PAD_SMALL, LV_PART_MAIN);
+
+        grid.setColSpan(2);
+        new StaticText(line, rect_t{}, "Accl");
+        grid.setColSpan(2);
+        new DynamicNumber(DN_SIGNED, line, rect_t{},
+               [=]() { return gyroScaledG(); }, COLOR_THEME_PRIMARY1_INDEX, RIGHT);
+        grid.setColSpan(4);
+        new DynamicNumber(DN_SIGNED, 
+            line, rect_t{},
+            [peak = int16_t(-RESX)]() mutable {
+              peak = max<int16_t>(peak, gyroScaledG());
+              return peak;
+            },
+            COLOR_THEME_PRIMARY1_INDEX, 0, "(max:", ")");
+      }
     }
 #endif
 
@@ -188,7 +207,7 @@ class AnaViewWindow : public Window
     grid.setColSpan(2);
     new StaticText(line, rect_t{}, STR_SRC_LIGHT);
     grid.setColSpan(1);
-    new DynamicNumber<uint16_t>(
+    new DynamicNumber(DN_UNSIGNED, 
            line, rect_t{},
            [=]() { return getLuxSensorValue(); }, COLOR_THEME_PRIMARY1_INDEX, RIGHT);
 #endif

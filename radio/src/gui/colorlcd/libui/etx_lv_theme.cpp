@@ -265,6 +265,7 @@ EdgeTxStyles::EdgeTxStyles()
   lv_style_init(&ctrl_shadow);
   lv_style_init(&page_body_grad);
   lv_style_init(&header_grad);
+  lv_style_init(&outline_color_warning);
   lv_style_init(&graph_border);
   lv_style_init(&graph_dashed);
   lv_style_init(&graph_line);
@@ -368,7 +369,6 @@ void EdgeTxStyles::applyColors()
                              makeLvColor(COLOR_THEME_FOCUS));
   lv_style_set_outline_color(&outline_color_edit,
                              makeLvColor(COLOR_THEME_EDIT));
-
   // Control drop shadow (lifts controls off the dark QM background)
   lv_style_set_shadow_width(&ctrl_shadow, 8);
   lv_style_set_shadow_ofs_x(&ctrl_shadow, 0);
@@ -387,6 +387,9 @@ void EdgeTxStyles::applyColors()
   lv_style_set_bg_color(&header_grad, lv_color_lighten(qm_bg, 30));
   lv_style_set_bg_grad_color(&header_grad, qm_bg);
   lv_style_set_bg_opa(&header_grad, LV_OPA_COVER);
+
+  lv_style_set_outline_color(&outline_color_warning,
+                             makeLvColor(COLOR_THEME_WARNING));
 }
 
 static EdgeTxStyles* mainStyles = nullptr;
@@ -608,12 +611,16 @@ void etx_std_ctrl_colors(lv_obj_t* obj, lv_style_selector_t selector)
 
   etx_obj_add_style(obj, styles->border_color[COLOR_THEME_FOCUS_INDEX],
                     selector | LV_STATE_FOCUSED);
+  etx_obj_add_style(obj, styles->border_color[COLOR_THEME_WARNING_INDEX],
+                    selector | ETX_STATE_WARNING);
 
   etx_bg_color(obj, COLOR_THEME_ACTIVE_INDEX, selector | LV_STATE_CHECKED);
   etx_txt_color(obj, COLOR_THEME_PRIMARY1_INDEX, selector | LV_STATE_CHECKED);
 
   etx_obj_add_style(obj, styles->outline_color_focus,
                     selector | LV_STATE_FOCUSED);
+  etx_obj_add_style(obj, styles->outline_color_warning,
+                    selector | ETX_STATE_WARNING);
 }
 
 void etx_std_settings(lv_obj_t* obj, lv_style_selector_t selector)

@@ -52,8 +52,6 @@ static LAYOUT_VAL_SCALED(B_W2, 84)
 static const lv_coord_t b_col_dsc[] = {B_W1, B_W2, B_W2, LV_GRID_FR(1),
                                        LV_GRID_TEMPLATE_LAST};
 
-static const lv_coord_t row_dsc[] = {LV_GRID_CONTENT, LV_GRID_TEMPLATE_LAST};
-
 class ScriptEditWindow : public Page
 {
  public:
@@ -91,7 +89,7 @@ class ScriptEditWindow : public Page
   {
     window->setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_TINY);
 
-    FlexGridLayout grid(e_col_dsc, row_dsc, PAD_TINY);
+    FlexGridLayout grid(e_col_dsc, PAD_TINY);
 
     // the general pattern seems to be using capture-by-value for the closures:
     // so need to copy the pointers, not the objects
@@ -184,7 +182,7 @@ class ScriptEditWindow : public Page
             });
         lv_obj_set_style_text_color(lbl->getLvObj(), lv_color_white(), LV_PART_MAIN);
         lbl->padLeft(PAD_LARGE);
-        auto dn = new DynamicNumber<int16_t>(
+        auto dn = new DynamicNumber(DN_SIGNED,
             line, rect_t{}, [=]() { return calcRESXto1000(so->value); },
             COLOR_THEME_PRIMARY1_INDEX, PREC1);
         applyDarkBtnStyle(dn->getLvObj());
@@ -218,7 +216,7 @@ class ScriptLineButton : public ListLineButton
     padLeft(PAD_TINY);
     padRight(PAD_TINY);
     lv_obj_set_layout(lvobj, LV_LAYOUT_GRID);
-    lv_obj_set_grid_dsc_array(lvobj, b_col_dsc, row_dsc);
+    lv_obj_set_grid_dsc_array(lvobj, b_col_dsc, default_row_dsc);
     lv_obj_set_style_pad_row(lvobj, 0, 0);
     lv_obj_set_style_pad_column(lvobj, PAD_SMALL, 0);
 

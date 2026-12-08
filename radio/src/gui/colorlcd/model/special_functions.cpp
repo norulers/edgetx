@@ -280,7 +280,6 @@ void FunctionLineButton::refresh()
 
 static const lv_coord_t col_dsc[] = {LV_GRID_FR(2), LV_GRID_FR(3),
                                      LV_GRID_TEMPLATE_LAST};
-static const lv_coord_t row_dsc[] = {LV_GRID_CONTENT, LV_GRID_TEMPLATE_LAST};
 
 #define ETX_STATE_SF_ACTIVE LV_STATE_USER_1
 
@@ -385,7 +384,7 @@ class FunctionEditPage : public Page
   {
     specialFunctionOneWindow->clear();
     specialFunctionOneWindow->setFlexLayout();
-    FlexGridLayout grid(col_dsc, row_dsc, PAD_TINY);
+    FlexGridLayout grid(col_dsc, PAD_TINY);
     auto line = specialFunctionOneWindow->newLine(grid);
 
     lv_obj_set_style_bg_color(line->getLvObj(), lv_color_make(0x28, 0x28, 0x28), LV_PART_MAIN);
@@ -756,7 +755,7 @@ class FunctionEditPage : public Page
   {
     form->setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_TINY);
 
-    FlexGridLayout grid(col_dsc, row_dsc, PAD_TINY);
+    FlexGridLayout grid(col_dsc, PAD_TINY);
 
     CustomFunctionData *cfn = customFunctionData();
 

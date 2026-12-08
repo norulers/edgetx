@@ -72,6 +72,10 @@ class ViewMain : public NavWindow
 
   static void refreshWidgets();
 
+  // Set topbar visibility [0.0 -> 1.0]
+  void setTopbarVisible(float visible);
+  void setEdgeTxButtonVisible(float visible);
+
  protected:
   static ViewMain* _instance;
 
@@ -82,10 +86,6 @@ class ViewMain : public NavWindow
   HeaderIcon* headerIcon = nullptr;
   bool widget_select = false;
   tmr10ms_t widgetSelectCancelTime = 0;
-
-  // Set topbar visibility [0.0 -> 1.0]
-  void setTopbarVisible(float visible);
-  void setEdgeTxButtonVisible(float visible);
 
   void _refreshWidgets();
 

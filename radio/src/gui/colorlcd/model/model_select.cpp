@@ -378,6 +378,8 @@ class ModelsPageBody : public Window
       }
     }
 
+    Messaging::send(Messaging::ON_CLOSE);
+
     // Skip reloading model if re-selecting the active model
     if (model != modelCellManager.getCurrentModel()) {
       // store changes (if any) and load selected model
@@ -408,8 +410,6 @@ class ModelsPageBody : public Window
       storageDirty(EE_GENERAL);
       storageCheck(true);
     }
-
-    Messaging::send(Messaging::ON_CLOSE);
   }
 
   void duplicateModel(ModelCell *model)
