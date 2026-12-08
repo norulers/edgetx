@@ -1009,6 +1009,7 @@ class LvglWidgetChoice : public LvglWidgetPicker, public LvglTitleParam, public 
  public:
   LvglWidgetChoice() : LvglWidgetPicker() {}
 
+  bool callRefs(lua_State *L) override;
   void clearRefs(lua_State *L) override;
 
  protected:
