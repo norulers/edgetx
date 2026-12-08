@@ -1209,6 +1209,9 @@ const static PageButtonDef radioSetupButtons[] = {
   {nullptr},
 };
 
+// Radio specific setup lines, added after the common ones
+__attribute__((weak)) void customRadioSetupLines(Window* window, PaddingSize padding) {}
+
 void RadioSetupPage::build(Window* window)
 {
   window->setFlexLayout(LV_FLEX_FLOW_COLUMN, padding);
@@ -1359,4 +1362,6 @@ void RadioSetupPage::build(Window* window)
       }
     }
   }
+
+  customRadioSetupLines(window, padding);
 }

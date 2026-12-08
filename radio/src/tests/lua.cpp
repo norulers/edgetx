@@ -425,6 +425,38 @@ TEST(Lua, getFieldInfoSensorBeforeSwitch)
   MODEL_RESET();
 }
 
+#if defined(MODULE_BATTERY_SENSOR)
+// Fixed names, so scripts work whatever language the source names are in
+TEST(Lua, batterySensorFields)
+{
+  char lua[256];
+  for (auto f : {std::make_pair("tx-current", (int)MIXSRC_TX_BAT_CURRENT),
+                 std::make_pair("tx-power", (int)MIXSRC_TX_BAT_POWER)}) {
+    snprintf(lua, sizeof(lua),
+             "local info = getFieldInfo('%s')\n"
+             "if info == nil or info.id ~= %d then error('id') end\n"
+             "if math.type(getValue('%s')) ~= 'float' then error('float') end",
+             f.first, f.second, f.first);
+    EXPECT_TRUE(__luaExecStr(lua)) << f.first;
+  }
+}
+#endif
+
+#if defined(VOICE_CONTROL_SENSOR)
+TEST(Lua, voiceControlFields)
+{
+  char lua[128];
+  for (auto f : {std::make_pair("vgr", (int)MIXSRC_VGR),
+                 std::make_pair("vfl", (int)MIXSRC_VFL)}) {
+    snprintf(lua, sizeof(lua),
+             "local info = getFieldInfo('%s')\n"
+             "if info == nil or info.id ~= %d then error('id') end",
+             f.first, f.second);
+    EXPECT_TRUE(__luaExecStr(lua)) << f.first;
+  }
+}
+#endif
+
 TEST(Lua, getSwitchInfoOutOfRange)
 {
   RADIO_RESET();
@@ -620,6 +652,85 @@ TEST(Lua, testUserDataEmbeddedNul)
       "assert(all.NulKey == v)\n";
 
   luaExecStr(userdata_nul_tst);
+}
+
+#if defined(LED_STRIP_LENGTH)
+#include "boards/generic_stm32/rgb_leds.h"
+
+#if !defined(BLING_LED_STRIP_LENGTH)
+  #define BLING_LED_STRIP_START 0
+  #define BLING_LED_STRIP_LENGTH 0
+#endif
+#if !defined(CFS_LED_STRIP_LENGTH)
+  #define CFS_LED_STRIP_LENGTH 0
+#endif
+
+TEST(Lua, RGBLedIndexes)
+{
+  MODEL_RESET();
+
+#if BLING_LED_STRIP_LENGTH > 0
+  luaExecStr("if not setRGBLedColor(0, 4, 5, 6) then error('bling') end");
+  EXPECT_EQ(0x040506u, rgbGetLedColor(BLING_LED_STRIP_START));
+#endif
+
+#if CFS_LED_STRIP_LENGTH > 0
+  // Lua index of the first LED of the first custom switch
+  const std::string cfs = std::to_string(BLING_LED_STRIP_LENGTH);
+  uint8_t sw = switchGetSwitchFromCustomIdx(0);
+  ASSERT_LT(sw, switchGetMaxSwitches());
+
+  g_model.setSwitchType(sw, SWITCH_NONE);
+  luaExecStr(("if not setRGBLedColor(" + cfs + ", 1, 2, 3) then error('unused cfs') end").c_str());
+  EXPECT_EQ(0x010203u, fsGetLedRGB(0));
+
+  g_model.setSwitchType(sw, SWITCH_TOGGLE);
+  luaExecStr(("if setRGBLedColor(" + cfs + ", 7, 8, 9) then error('used cfs') end").c_str());
+  EXPECT_EQ(0x010203u, fsGetLedRGB(0));
+#endif
+
+  luaExecStr("if setRGBLedColor(LED_STRIP_LENGTH, 1, 2, 3) then error('out of range') end");
+}
+
+TEST(Lua, RGBLedInfo)
+{
+  luaExecStr("if FUNC_RGB_LED == nil then error('FUNC_RGB_LED') end");
+  luaExecStr("info = getRGBLedInfo()");
+  luaExecStr("if info.length ~= LED_STRIP_LENGTH then error('length') end");
+  luaExecStr("if info.bling ~= BLING_LED_STRIP_LENGTH then error('bling') end");
+  luaExecStr(
+      "for name, g in pairs(info.groups) do\n"
+      "  if g.first < 0 or g.count <= 0 or g.first + g.count > info.bling then\n"
+      "    error(name)\n"
+      "  end\n"
+      "end");
+#if CFS_LED_STRIP_LENGTH > 0
+  luaExecStr(
+      "if info.cfs.first ~= info.bling or\n"
+      "   info.cfs.first + info.cfs.count ~= info.length or\n"
+      "   info.cfs.perSwitch < 1 then error('cfs') end");
+#else
+  luaExecStr("if info.cfs ~= nil then error('cfs') end");
+#endif
+}
+#endif
+
+TEST(Lua, setTelemetryValueUnits)
+{
+  MODEL_RESET();
+  allowNewSensors = true;
+
+  luaExecStr("assert(setTelemetryValue(0x5000, 0, 1, 42, UNIT_SECONDS, 0, 'Tim'))");
+  EXPECT_EQ(g_model.telemetrySensors[0].unit, UNIT_SECONDS);
+  EXPECT_STREQ(STR_VTELEMUNIT[UNIT_SECONDS], "s");
+  EXPECT_STREQ(STR_VTELEMUNIT[UNIT_MINUTES], "min");
+  EXPECT_STREQ(STR_VTELEMUNIT[UNIT_HOURS], "h");
+
+  // units that cannot be stored in a sensor fall back to raw
+  luaExecStr("assert(setTelemetryValue(0x5100, 0, 1, 7, 60, 0, 'Bad'))");
+  EXPECT_EQ(g_model.telemetrySensors[1].unit, UNIT_RAW);
+
+  allowNewSensors = false;
 }
 
 #endif   // #if defined(LUA)
