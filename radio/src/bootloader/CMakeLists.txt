@@ -47,7 +47,7 @@ if(NOT NO_LTO)
   foreach(_boot_t stm32cube_ll stm32usb stm32usb_device_bl stm32usb_device_fw
                  stm32_drivers stm32_drivers_w_dbg_fw stm32_drivers_w_dbg_bl board_bl)
     if(TARGET ${_boot_t})
-      target_compile_options(${_boot_t} PRIVATE -flto)
+      target_compile_options(${_boot_t} PRIVATE -flto=auto)
     endif()
   endforeach()
 endif()
@@ -71,6 +71,10 @@ target_link_options(bootloader BEFORE PRIVATE
   -Wl,-Map=bootloader.map,--cref,--no-warn-mismatch,--gc-sections
   -lm --specs=nano.specs
 )
+
+if(NOT NO_LTO)
+  target_link_options(bootloader PRIVATE -flto=auto)
+endif()
 
 if (DEFINED TARGET_EXTRAM_START)
   target_link_options(bootloader PRIVATE

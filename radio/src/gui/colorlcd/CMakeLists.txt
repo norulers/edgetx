@@ -66,6 +66,7 @@ set(GUI_SRC
   model/model_inputs.cpp
   model/model_logical_switches.cpp
   model/model_mixes.cpp
+  model/mix_wizard.cpp
   model/model_outputs.cpp
   model/model_select.cpp
   model/model_setup.cpp

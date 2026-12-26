@@ -191,7 +191,7 @@ static struct {
 // precision of 3 expects
 static int32_t attitudeSensorValue(float degrees)
 {
-  return (int32_t)lroundf(degrees * M_PI / 180.0f * 1000.0f);
+  return (int32_t)lroundf(degrees * (float)M_PI / 180.0f * 1000.0f);
 }
 
 static bool isArduPilotPassthroughAttitudeFresh(uint8_t module)

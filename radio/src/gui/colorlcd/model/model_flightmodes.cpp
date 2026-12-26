@@ -541,51 +541,6 @@ ModelFlightModesPage::ModelFlightModesPage(const PageDef& pageDef) :
 
 void ModelFlightModesPage::build(Window* form)
 {
-  // Style header icon to match flight modes FPV theme
-  Window* pg = form->getParent();
-  if (pg) {
-    for (uint32_t i = 0; i < lv_obj_get_child_cnt(pg->getLvObj()); i++) {
-      auto child = lv_obj_get_child(pg->getLvObj(), i);
-      bool isHeader = false;
-      for (uint32_t j = 0; j < lv_obj_get_child_cnt(child); j++) {
-        if (lv_obj_check_type(lv_obj_get_child(child, j), &lv_canvas_class)) {
-          isHeader = true;
-          break;
-        }
-      }
-      if (isHeader) {
-        auto hdrWin = (Window*)lv_obj_get_user_data(child);
-        if (!hdrWin) break;
-        // Hide original canvas-based icons
-        for (uint32_t k = 0; k < lv_obj_get_child_cnt(child); k++) {
-          auto hc = lv_obj_get_child(child, k);
-          if (lv_obj_check_type(hc, &lv_canvas_class))
-            lv_obj_add_flag(hc, LV_OBJ_FLAG_HIDDEN);
-        }
-        // Left: dark bg + orange flight modes icon
-        auto leftBg = new StaticIcon(hdrWin, 0, 0, ICON_TOPLEFT_BG, COLOR_THEME_PRIMARY2_INDEX);
-        lv_obj_set_style_img_recolor_opa(leftBg->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
-        lv_obj_set_style_img_recolor(leftBg->getLvObj(), lv_color_make(0x22, 0x22, 0x22), LV_PART_MAIN);
-        leftBg->setTop((EdgeTxStyles::MENU_HEADER_HEIGHT - leftBg->height()) / 2);
-        auto leftIco = new StaticIcon(leftBg, 0, 0, ICON_MODEL_FLIGHT_MODES, COLOR_THEME_PRIMARY2_INDEX);
-        lv_obj_set_style_img_recolor_opa(leftIco->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
-        lv_obj_set_style_img_recolor(leftIco->getLvObj(), lv_color_make(0xFF, 0x8C, 0x00), LV_PART_MAIN);
-        leftIco->center(leftBg->width() + PAD_MEDIUM, leftBg->height());
-        // Right: dark bg + orange close icon
-        auto rightBg = new StaticIcon(hdrWin, LCD_W, 0, ICON_TOPRIGHT_BG, COLOR_THEME_PRIMARY2_INDEX);
-        lv_obj_set_style_img_recolor_opa(rightBg->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
-        lv_obj_set_style_img_recolor(rightBg->getLvObj(), lv_color_make(0x22, 0x22, 0x22), LV_PART_MAIN);
-        rightBg->setPos(LCD_W - rightBg->width(),
-                        (EdgeTxStyles::MENU_HEADER_HEIGHT - rightBg->height()) / 2);
-        auto rightIco = new StaticIcon(rightBg, 0, 0, ICON_BTN_CLOSE, COLOR_THEME_PRIMARY2_INDEX);
-        lv_obj_set_style_img_recolor_opa(rightIco->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
-        lv_obj_set_style_img_recolor(rightIco->getLvObj(), lv_color_make(0xFF, 0x8C, 0x00), LV_PART_MAIN);
-        rightIco->center(rightBg->width() + PAD_MEDIUM, rightBg->height());
-        break;
-      }
-    }
-  }
-
   form->padAll(PAD_ZERO);
   form->padBottom(PAD_LARGE);
 

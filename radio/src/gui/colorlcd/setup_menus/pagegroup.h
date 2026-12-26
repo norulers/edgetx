@@ -25,7 +25,7 @@
 #include "messaging.h"
 #include "quick_menu.h"
 
-class HeaderIcon;
+class StaticIcon;
 class PageGroupItem;
 class PageGroupBase;
 
@@ -124,7 +124,7 @@ class PageGroupHeaderBase : public Window
   uint8_t currentIndex = 0;
   lv_obj_t* titleLabel = nullptr;
   lv_obj_t* parentLabel = nullptr;
-  HeaderIcon* hdrIcon = nullptr;
+  StaticIcon* hdrIcon = nullptr;
   std::vector<PageGroupItem*> pages;
   PageGroupBase* menu;
 };

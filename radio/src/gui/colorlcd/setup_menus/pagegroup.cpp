@@ -84,9 +84,24 @@ PageGroupHeaderBase::PageGroupHeaderBase(Window* parent, coord_t height, EdgeTxI
   lv_obj_set_style_bg_opa(lvobj, LV_OPA_COVER, LV_PART_MAIN);
   lv_obj_set_style_bg_grad_dir(lvobj, LV_GRAD_DIR_NONE, LV_PART_MAIN);
 
-  hdrIcon = new HeaderIcon(this, icon);
+  auto leftBg = new StaticIcon(this, 0, 0, ICON_TOPLEFT_BG, COLOR_THEME_PRIMARY2_INDEX);
+  lv_obj_set_style_img_recolor_opa(leftBg->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
+  lv_obj_set_style_img_recolor(leftBg->getLvObj(), lv_color_make(0x22, 0x22, 0x22), LV_PART_MAIN);
+  leftBg->setTop((EdgeTxStyles::MENU_HEADER_HEIGHT - leftBg->height()) / 2);
+  hdrIcon = new StaticIcon(leftBg, 0, 0, icon, COLOR_THEME_PRIMARY2_INDEX);
+  lv_obj_set_style_img_recolor_opa(hdrIcon->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
+  lv_obj_set_style_img_recolor(hdrIcon->getLvObj(), lv_color_make(0xFF, 0x8C, 0x00), LV_PART_MAIN);
+  hdrIcon->center(leftBg->width() + PAD_MEDIUM, leftBg->height());
 
-  new HeaderBackIcon(this);
+  auto rightBg = new StaticIcon(this, LCD_W, 0, ICON_TOPRIGHT_BG, COLOR_THEME_PRIMARY2_INDEX);
+  lv_obj_set_style_img_recolor_opa(rightBg->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
+  lv_obj_set_style_img_recolor(rightBg->getLvObj(), lv_color_make(0x22, 0x22, 0x22), LV_PART_MAIN);
+  rightBg->setPos(LCD_W - rightBg->width(),
+                  (EdgeTxStyles::MENU_HEADER_HEIGHT - rightBg->height()) / 2);
+  auto rightIco = new StaticIcon(rightBg, 0, 0, ICON_BTN_CLOSE, COLOR_THEME_PRIMARY2_INDEX);
+  lv_obj_set_style_img_recolor_opa(rightIco->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
+  lv_obj_set_style_img_recolor(rightIco->getLvObj(), lv_color_make(0xFF, 0x8C, 0x00), LV_PART_MAIN);
+  rightIco->center(rightBg->width() + PAD_MEDIUM, rightBg->height());
 
   parentLabel = etx_label_create(lvobj);
   etx_txt_color(parentLabel, COLOR_THEME_QM_FG_INDEX);
@@ -223,9 +238,6 @@ uint8_t PageGroupBase::tabCount() const
 void PageGroupBase::addTab(PageGroupItem* page)
 {
   header->addTab(page);
-  if (!currentTab) {
-    setCurrentTab(0);
-  }
 }
 
 void PageGroupBase::setCurrentTab(unsigned index)
@@ -374,35 +386,6 @@ class TabsGroupHeader : public PageGroupHeaderBase
     lv_obj_set_pos(titleLabel, 0, TabsGroup::TABS_GROUP_TOP_BAR_H);
     lv_obj_set_size(titleLabel, LCD_W, TabsGroup::TABS_GROUP_ALT_TITLE_H);
 #endif
-
-    // Hide original blue canvas-based HeaderIcon/HeaderBackIcon and recreate dark
-    for (uint32_t ci = 0; ci < lv_obj_get_child_cnt(lvobj); ci++) {
-      auto child = lv_obj_get_child(lvobj, ci);
-      if (lv_obj_check_type(child, &lv_canvas_class)) {
-        lv_obj_add_flag(child, LV_OBJ_FLAG_HIDDEN);
-        for (uint32_t di = 0; di < lv_obj_get_child_cnt(child); di++)
-          lv_obj_add_flag(lv_obj_get_child(child, di), LV_OBJ_FLAG_HIDDEN);
-      }
-    }
-    // Left corner: dark bg + orange icon
-    auto leftBg = new StaticIcon(this, 0, 0, ICON_TOPLEFT_BG, COLOR_THEME_PRIMARY2_INDEX);
-    lv_obj_set_style_img_recolor_opa(leftBg->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
-    lv_obj_set_style_img_recolor(leftBg->getLvObj(), lv_color_make(0x22, 0x22, 0x22), LV_PART_MAIN);
-    leftBg->setTop((EdgeTxStyles::MENU_HEADER_HEIGHT - leftBg->height()) / 2);
-    auto leftIco = new StaticIcon(leftBg, 0, 0, icon, COLOR_THEME_PRIMARY2_INDEX);
-    lv_obj_set_style_img_recolor_opa(leftIco->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
-    lv_obj_set_style_img_recolor(leftIco->getLvObj(), lv_color_make(0xFF, 0x8C, 0x00), LV_PART_MAIN);
-    leftIco->center(leftBg->width() + PAD_MEDIUM, leftBg->height());
-    // Right corner: dark bg + orange close icon
-    auto rightBg = new StaticIcon(this, LCD_W, 0, ICON_TOPRIGHT_BG, COLOR_THEME_PRIMARY2_INDEX);
-    lv_obj_set_style_img_recolor_opa(rightBg->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
-    lv_obj_set_style_img_recolor(rightBg->getLvObj(), lv_color_make(0x22, 0x22, 0x22), LV_PART_MAIN);
-    rightBg->setPos(LCD_W - rightBg->width(),
-                    (EdgeTxStyles::MENU_HEADER_HEIGHT - rightBg->height()) / 2);
-    auto rightIco = new StaticIcon(rightBg, 0, 0, ICON_BTN_CLOSE, COLOR_THEME_PRIMARY2_INDEX);
-    lv_obj_set_style_img_recolor_opa(rightIco->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
-    lv_obj_set_style_img_recolor(rightIco->getLvObj(), lv_color_make(0xFF, 0x8C, 0x00), LV_PART_MAIN);
-    rightIco->center(rightBg->width() + PAD_MEDIUM, rightBg->height());
 
     prevBtn = new IconButton(this, ICON_BTN_PREV, LCD_W - PageGroup::PAGE_GROUP_BACK_BTN_W * 3, PAD_MEDIUM, [=]() {
       prevTab();

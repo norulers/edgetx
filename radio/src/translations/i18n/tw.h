@@ -85,6 +85,7 @@
 #define TR_MAIN_VIEW_X                  "屏幕 "
 #define TR_MAIN_MENU_THEMES               "主題"
 #define TR_MAIN_MENU_APPS               "APP/LUA腳本"
+#undef TR_MAIN_MENU_TOOLS
 #define TR_MAIN_MENU_TOOLS              "工具"
 #define TR_MENUHELISETUP               "直升機設置"
 #define TR_MENUFLIGHTMODES             TR_SFC_AIR("駕駛模式", "飛行模式設置")
@@ -93,6 +94,30 @@
 #define TR_MENULIMITS                  "輸出設置"
 #define TR_MENUCURVES                  "曲線設置"
 #define TR_MIXES                       "混控設置"
+#undef TR_GRAPHICAL_MIXER
+#define TR_GRAPHICAL_MIXER             "圖形混控"
+#undef TR_MIX_WIZARD
+#define TR_MIX_WIZARD                  "混控向導"
+#undef TR_MIX_SUMMARY
+#define TR_MIX_SUMMARY                 "混控摘要"
+#undef TR_MIX_WIZARD_TYPE
+#define TR_MIX_WIZARD_TYPE             "選擇機型"
+#undef TR_MIX_WIZARD_CONFIG
+#define TR_MIX_WIZARD_CONFIG           "機型設置"
+#undef TR_MIX_WIZARD_CHANNELS
+#define TR_MIX_WIZARD_CHANNELS         "通道分配"
+#undef TR_MIX_WIZARD_OVERWRITE
+#define TR_MIX_WIZARD_OVERWRITE        "將替換目前所有混控，是否繼續？"
+#undef TR_MIX_WIZARD_AUTO_ASSIGN
+#define TR_MIX_WIZARD_AUTO_ASSIGN      "自動分配通道"
+#undef TR_MIX_WIZARD_AUX1
+#define TR_MIX_WIZARD_AUX1             "輔助通道 1"
+#undef TR_MIX_WIZARD_AUX2
+#define TR_MIX_WIZARD_AUX2             "輔助通道 2"
+#undef TR_MIX_WIZARD_AUX3
+#define TR_MIX_WIZARD_AUX3             "輔助通道 3"
+#undef TR_MIX_WIZARD_AUX4
+#define TR_MIX_WIZARD_AUX4             "輔助通道 4"
 #define TR_MENU_GLOBAL_VARS            "全局變量功能"
 #define TR_MENULOGICALSWITCHES         "邏輯開關設置"
 #define TR_MENUCUSTOMFUNC              "特殊功能設置"
@@ -521,6 +546,7 @@
 #define TR_NOFREEEXPO                  "指數曲線已滿!"
 #define TR_NOFREEMIXER                 "混控數量已滿!"
 #define TR_SOURCE                      "輸入源"
+#undef TR_SRC_BTN
 #define TR_SRC_BTN                     "輸入源"
 #define TR_WEIGHT                      "比例"
 #define TR_SIDE                        "單邊"

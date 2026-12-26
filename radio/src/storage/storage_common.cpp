@@ -370,7 +370,7 @@ void selectModel(uint8_t idx)
   storageDirty(EE_GENERAL);
   loadModel(idx);
 
-#if defined(USBJ_EX) && defined(STM32) && !defined(SIMU)
+#if defined(USBJ_EX)
   onUSBJoystickModelChanged();
 #endif
 }

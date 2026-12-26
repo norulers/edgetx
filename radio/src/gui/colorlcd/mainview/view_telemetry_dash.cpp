@@ -1022,7 +1022,7 @@ void TelemetryDashViewMenu::updateTape(Tape& t, float value, float step,
     return;
   }
 
-  snprintf(txt, sizeof(txt), "%.*f", dec, value);
+  snprintf(txt, sizeof(txt), "%.*f", dec, (double)value);
   setBoxValue(t, txt);
 
   // scale numbers every step, hidden behind the centre box
@@ -1034,7 +1034,7 @@ void TelemetryDashViewMenu::updateTape(Tape& t, float value, float step,
         py > t.y + t.h - S(6)) {
       lv_obj_add_flag(t.num[i]->getLvObj(), LV_OBJ_FLAG_HIDDEN);
     } else {
-      snprintf(txt, sizeof(txt), "%.0f", v);
+      snprintf(txt, sizeof(txt), "%.0f", (double)v);
       t.num[i]->setText(txt);
       lv_obj_set_pos(t.num[i]->getLvObj(), t.numX, textTop(FONT(XS), py));
       lv_obj_clear_flag(t.num[i]->getLvObj(), LV_OBJ_FLAG_HIDDEN);
@@ -1205,7 +1205,7 @@ void TelemetryDashViewMenu::updateValues()
   int vbat = g_vbat100mV;
   if (vbat != lastVbat) {
     lastVbat = vbat;
-    snprintf(txt, sizeof(txt), "%.1fV", vbat * 0.1f);
+    snprintf(txt, sizeof(txt), "%.1fV", (double)(vbat * 0.1f));
     battValue->setText(txt);
     // level and colours exactly as the FPV dashboard header computes them
     int pct = GET_TXBATT_BARS(BATT_LEVEL_BARS) * 100 / BATT_LEVEL_BARS;
@@ -1296,7 +1296,8 @@ void TelemetryDashViewMenu::updateValues()
   if (fabsf(spd - lastSpd) > 0.05f) {
     lastSpd = spd;
     snprintf(txt, sizeof(txt),
-             spdValid ? (spdDec ? "%.1f km/h" : "%.0f km/h") : "--- km/h", spd);
+             spdValid ? (spdDec ? "%.1f km/h" : "%.0f km/h") : "--- km/h",
+             (double)spd);
     spdReadout->setText(txt);
     updateTape(spdTape, spd, 10.0f, spdValid, spdDec ? 1 : 0);
   }
@@ -1319,7 +1320,7 @@ void TelemetryDashViewMenu::updateValues()
 
   if (fabsf(homeAlt - lastHomeAlt) > 0.4f) {
     lastHomeAlt = homeAlt;
-    snprintf(txt, sizeof(txt), homeAltValid ? "%.0f m" : "--- m", homeAlt);
+    snprintf(txt, sizeof(txt), homeAltValid ? "%.0f m" : "--- m", (double)homeAlt);
     homeAltReadout->setText(txt);
     updateTape(homeAltTape, homeAlt, 10.0f, homeAltValid);
   }
@@ -1388,7 +1389,7 @@ void TelemetryDashViewMenu::updateValues()
       } else {
         float sc = 1.0f;
         for (int p = 0; p < prec; p++) sc *= 10.0f;
-        snprintf(txt, sizeof(txt), "%.*f%s", prec, v / sc, unit ? unit : "");
+        snprintf(txt, sizeof(txt), "%.*f%s", prec, (double)(v / sc), unit ? unit : "");
         cellValue[i]->setText(txt);
       }
     }

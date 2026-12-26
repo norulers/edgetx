@@ -1225,6 +1225,11 @@ bool Boards::isInputIgnored(int index, Board::Type board)
   return getBoardJson(board)->isInputIgnored(index);
 }
 
+bool Boards::isInputJoystickAxis(int index, Board::Type board)
+{
+  return getBoardJson(board)->isInputFlexJoystickAxis(index);
+}
+
 bool Boards::isInputPot(int index, Board::Type board)
 {
   return getBoardJson(board)->isInputFlexPot(index);

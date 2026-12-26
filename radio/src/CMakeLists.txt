@@ -297,6 +297,11 @@ if(RTC_BACKUP_RAM AND NOT WASI)
     ${CMAKE_CURRENT_BINARY_DIR}/datacopy.inc
     )
 
+  if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    set_source_files_properties(storage/rtc_backup.cpp PROPERTIES
+      COMPILE_OPTIONS "-Wno-packed-bitfield-compat")
+  endif()
+
   # Add custom target for debugging
   add_custom_target(datacopy DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/datacopy.inc)
 endif()
@@ -799,8 +804,8 @@ endif()
 
 if(FW_LTO)
   message("-- Use LTO to compile firmware")
-  target_compile_options(firmware PRIVATE -flto)
-  target_link_options(firmware PRIVATE -Wl,-u,SystemCoreClockUpdate)
+  target_compile_options(firmware PRIVATE -flto=auto)
+  target_link_options(firmware PRIVATE -flto=auto -Wl,-u,SystemCoreClockUpdate)
 endif()
 
 target_link_options(firmware PRIVATE

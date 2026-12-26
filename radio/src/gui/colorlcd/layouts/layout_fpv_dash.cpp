@@ -954,7 +954,7 @@ void FpvDashLayout::updateTopbarInfo()
     lv_obj_set_style_bg_color(hdrBattFill, col, LV_PART_MAIN);
     if (hdrVoltText) {
       char buf[12];
-      snprintf(buf, sizeof(buf), "%.1fV", vbat * 0.1f);
+      snprintf(buf, sizeof(buf), "%.1fV", (double)(vbat * 0.1f));
       lv_label_set_text(hdrVoltText, buf);
     }
   }
@@ -1045,7 +1045,7 @@ void FpvDashLayout::updateBattery()
 
   char buf[12];
   if (volts > 0)
-    snprintf(buf, sizeof(buf), "%.1fV %d%%", volts, pct);
+    snprintf(buf, sizeof(buf), "%.1fV %d%%", (double)volts, pct);
   else
     snprintf(buf, sizeof(buf), "--V");
   lv_label_set_text(battPctLabel, buf);
@@ -1542,7 +1542,7 @@ void FpvDashLayout::updateElrsHeader()
     char buf[48];
     if (pwFound) {
       if (txPowerMw >= 1000)
-        snprintf(buf, sizeof(buf), "%s  %.1fW", rateStr, txPowerMw / 1000.0f);
+        snprintf(buf, sizeof(buf), "%s  %.1fW", rateStr, (double)(txPowerMw / 1000.0f));
       else
         snprintf(buf, sizeof(buf), "%s  %umW", rateStr, (unsigned)txPowerMw);
     } else {
@@ -1647,7 +1647,7 @@ void FpvDashLayout::showElrsPowerPopup()
         uint32_t mw = (uint32_t)atoi(opt.c_str());
         char buf[16];
         if (mw >= 1000)
-          snprintf(buf, sizeof(buf), "%.1fW", mw / 1000.0f);
+          snprintf(buf, sizeof(buf), "%.1fW", (double)(mw / 1000.0f));
         else
           snprintf(buf, sizeof(buf), "%umW", (unsigned)mw);
         options.push_back(buf);
@@ -1662,7 +1662,7 @@ void FpvDashLayout::showElrsPowerPopup()
     for (size_t i = 0; i < DIM(pwr); i++) {
       char buf[16];
       if (pwr[i] >= 1000)
-        snprintf(buf, sizeof(buf), "%.1fW", pwr[i] / 1000.0f);
+        snprintf(buf, sizeof(buf), "%.1fW", (double)(pwr[i] / 1000.0f));
       else
         snprintf(buf, sizeof(buf), "%umW", (unsigned)pwr[i]);
       options.push_back(buf);

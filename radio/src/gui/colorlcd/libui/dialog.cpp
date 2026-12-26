@@ -156,11 +156,11 @@ ConfirmDialog::ConfirmDialog(const char* title,
 
   auto box = new Window(form, rect_t{});
   box->padAll(PAD_TINY);
-  box->setFlexLayout(LV_FLEX_FLOW_ROW, 40, LV_PCT(100), LV_SIZE_CONTENT);
-  lv_obj_set_flex_align(box->getLvObj(), LV_FLEX_ALIGN_CENTER,
+  box->setFlexLayout(LV_FLEX_FLOW_ROW);
+  lv_obj_set_flex_align(box->getLvObj(), LV_FLEX_ALIGN_SPACE_EVENLY,
                         LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_SPACE_BETWEEN);
 
-  auto noBtn = new TextButton(box, rect_t{0, 0, 96, 0}, STR_NO, [=]() -> int8_t {
+  auto noBtn = new TextButton(box, {0, 0, BTN_W, 0}, STR_NO, [=]() -> int8_t {
     onCancel();
     return 0;
   });
@@ -173,7 +173,7 @@ ConfirmDialog::ConfirmDialog(const char* title,
   lv_obj_set_style_outline_width(noBtn->getLvObj(), 0, LV_PART_MAIN | LV_STATE_FOCUS_KEY);
   lv_obj_set_style_border_width(noBtn->getLvObj(), 0, LV_PART_MAIN | LV_STATE_FOCUS_KEY);
 
-  auto yesBtn = new TextButton(box, rect_t{0, 0, 96, 0}, STR_YES, [=]() -> int8_t {
+  auto yesBtn = new TextButton(box, {0, 0, BTN_W, 0}, STR_YES, [=]() -> int8_t {
     this->closeWindow();
     this->confirmHandler();
     return 0;
@@ -219,23 +219,20 @@ LabelDialog::LabelDialog(const char *label, int length, const char* title,
   lv_obj_set_style_text_color(hdr->getLvObj(), lv_color_make(0xFF, 0x8C, 0x00), LV_PART_MAIN);
   hdr->padAll(PAD_MEDIUM);
 
-  auto box = new Window(form, rect_t{});
+  auto box = new Window(form, {0, 0, LV_PCT(100), LV_SIZE_CONTENT});
   box->padAll(PAD_MEDIUM);
-  box->setFlexLayout(LV_FLEX_FLOW_ROW, 40, LV_PCT(100), LV_SIZE_CONTENT);
-  lv_obj_set_flex_align(box->getLvObj(), LV_FLEX_ALIGN_CENTER,
-                        LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_SPACE_BETWEEN);
 
-  auto edit = new TextEdit(box, rect_t{0, 0, LV_PCT(100), 0}, this->label, length);
+  auto edit = new TextEdit(box, {0, 0, LV_PCT(100), 0}, this->label, length);
   if (excludedChars)
     edit->setExcludedCharacters(excludedChars);
 
   box = new Window(form, rect_t{});
   box->padAll(PAD_MEDIUM);
-  box->setFlexLayout(LV_FLEX_FLOW_ROW, 40, LV_PCT(100), LV_SIZE_CONTENT);
-  lv_obj_set_flex_align(box->getLvObj(), LV_FLEX_ALIGN_CENTER,
+  box->setFlexLayout(LV_FLEX_FLOW_ROW);
+  lv_obj_set_flex_align(box->getLvObj(), LV_FLEX_ALIGN_SPACE_EVENLY,
                         LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_SPACE_BETWEEN);
 
-  auto cancelBtn = new TextButton(box, rect_t{0, 0, 96, 0}, STR_CANCEL, [=]() {
+  auto cancelBtn = new TextButton(box, {0, 0, BTN_W, 0}, STR_CANCEL, [=]() {
     closeWindow();
     return 0;
   });
@@ -248,7 +245,7 @@ LabelDialog::LabelDialog(const char *label, int length, const char* title,
   lv_obj_set_style_outline_width(cancelBtn->getLvObj(), 0, LV_PART_MAIN | LV_STATE_FOCUS_KEY);
   lv_obj_set_style_border_width(cancelBtn->getLvObj(), 0, LV_PART_MAIN | LV_STATE_FOCUS_KEY);
 
-  auto saveBtn = new TextButton(box, rect_t{0, 0, 96, 0}, STR_SAVE, [=]() {
+  auto saveBtn = new TextButton(box, {0, 0, BTN_W, 0}, STR_SAVE, [=]() {
     closeWindow();
     if (saveHandler != nullptr) saveHandler(this->label);
     return 0;

@@ -594,6 +594,10 @@ __attribute__((weak)) void customUIActions() {}
 
 void perMain()
 {
+#if defined(CLI_INPUT_INJECT)
+  cliCheckModelRequest();
+#endif
+
   PERF_START(UI_PERIODIC);
 
   checkSpeakerVolume();
@@ -677,10 +681,7 @@ void perMain()
   bindButtonHandler(evt);
 #endif
 
-  if (radioGFEnabled())
-    evalUIFunctions(g_eeGeneral.customFn, globalFunctionsContext);
-  if (modelSFEnabled())
-    evalUIFunctions(g_model.customFn, modelFunctionsContext);
+  evalUISpecialFunctions(true);
 
 #if defined(GUI)
   PERF_START(UI_GUI);
