@@ -997,7 +997,8 @@ PACK(struct ModelData {
   uint8_t modelCustomScriptsDisabled:2 ENUM(ModelOverridableEnable);
   uint8_t modelTelemetryDisabled:2 ENUM(ModelOverridableEnable);
 #if defined(COLORLCD)
-  uint8_t   spare1:2 SKIP;  // padding to 8-bit aligment
+  uint8_t graphicalMixer:1;  // graphical mixer view in the Mixes page
+  uint8_t spare1:1 SKIP;  // padding to 8-bit aligment
 #else
   uint8_t   spare1:4 SKIP;  // padding to 8-bit aligment
 #endif

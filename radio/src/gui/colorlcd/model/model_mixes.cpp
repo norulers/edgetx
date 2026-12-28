@@ -404,7 +404,7 @@ void ModelMixesPage::build(Window* window)
   lv_obj_set_flex_grow(modeLabel->getLvObj(), 1);
   lv_obj_set_style_text_color(modeLabel->getLvObj(), lv_color_white(), LV_PART_MAIN);
   new ToggleSwitch(modeBar, rect_t{},
-                   [=]() -> uint8_t { return graphicalMode ? 1 : 0; },
+                   [=]() -> uint8_t { return g_model.graphicalMixer ? 1 : 0; },
                    [=](uint8_t value) { setGraphicalMode(value != 0); });
 
   viewContent = new Window(window, rect_t{0, 0, LV_PCT(100), 0});
@@ -424,7 +424,7 @@ void ModelMixesPage::rebuildView()
   form = nullptr;
   viewContent->clear();
 
-  if (graphicalMode)
+  if (g_model.graphicalMixer)
     buildGraphical(viewContent);
   else
     buildTraditional(viewContent);
@@ -432,8 +432,9 @@ void ModelMixesPage::rebuildView()
 
 void ModelMixesPage::setGraphicalMode(bool enabled)
 {
-  if (graphicalMode == enabled) return;
-  graphicalMode = enabled;
+  if (g_model.graphicalMixer == enabled) return;
+  g_model.graphicalMixer = enabled;
+  SET_DIRTY();
   rebuildView();
 }
 

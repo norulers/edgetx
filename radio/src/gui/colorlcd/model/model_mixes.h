@@ -36,7 +36,6 @@ class ModelMixesPage : public InputMixPageBase
 
  protected:
   bool showMonitors = false;
-  bool graphicalMode = false;
   Window* viewContent = nullptr;
 
   void buildTraditional(Window* window);

@@ -1112,8 +1112,10 @@ int MixTemplateWizard::preferredChannel(Role role) const
     case ROLE_HELI_AIL:
     case ROLE_MULTI_ROLL:
       return stickCh(TMPL_STICK_AIL);
-    case ROLE_TAIL_A:
     case ROLE_ELEVON_B:
+      // second elevon follows the aileron channel, like the model wizard
+      return stickCh(TMPL_STICK_AIL) + 1;
+    case ROLE_TAIL_A:
     case ROLE_HELI_ELE:
     case ROLE_MULTI_PITCH:
       return stickCh(TMPL_STICK_ELE);
@@ -1165,7 +1167,12 @@ void MixTemplateWizard::syncRoleChannels()
   bool used[MAX_OUTPUT_CHANNELS] = {};
   for (const auto& entry : roles) {
     uint8_t ch = roleChannel[entry.role];
-    if (ch < MAX_OUTPUT_CHANNELS) used[ch] = true;
+    if (ch < MAX_OUTPUT_CHANNELS && !used[ch]) {
+      used[ch] = true;
+    } else {
+      // unassigned or duplicated by a re-enabled role: reassign below
+      roleChannel[entry.role] = 0xFF;
+    }
   }
   for (const auto& entry : roles) {
     if (roleChannel[entry.role] < MAX_OUTPUT_CHANNELS) continue;
@@ -1251,6 +1258,14 @@ void MixTemplateWizard::buildChannelStep()
             roleChannel[role] = static_cast<uint8_t>(value);
           }
         });
+    choice->setAvailableHandler([this, role](int value) {
+      if (value == roleChannel[role]) return true;
+      for (const auto& other : activeRoles()) {
+        if (other.role != role && roleChannel[other.role] == value)
+          return false;
+      }
+      return true;
+    });
     lv_obj_set_flex_grow(choice->getLvObj(), 1);
     lv_obj_set_height(choice->getLvObj(),
                       EdgeTxStyles::UI_ELEMENT_HEIGHT - PAD_TINY * 2);

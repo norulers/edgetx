@@ -26,7 +26,6 @@
 #include "edgetx.h"
 #include "etx_lv_theme.h"
 #include "getset_helpers.h"
-#include "gvars.h"
 #include "list_line_button.h"
 #include "menu.h"
 #include "messaging.h"
@@ -37,6 +36,24 @@
 
 #define ETX_STATE_MINMAX_BOLD LV_STATE_USER_1
 #define ETX_STATE_NAME_FONT_SMALL LV_STATE_USER_1
+
+// Show Min/Max as whole numbers (rounded) to save horizontal space in the list;
+// GVar/source-linked values keep showing the source name unchanged.
+static void getMinMaxString(char* dest, size_t len, uint16_t rawValue,
+                            gvar_t offset)
+{
+  LimitNumVal v;
+  v.rawValue = rawValue;
+  if (v.isSource) {
+    getLimitNumString(dest, len, rawValue, PREC1, offset, true);
+    return;
+  }
+  int32_t value = v.value + offset;
+  if (g_eeGeneral.ppmunit == PPM_US)
+    value = value * 128 / 25;
+  int32_t rounded = (value >= 0) ? (value + 5) / 10 : -((-value + 5) / 10);
+  formatNumberAsString(dest, len, rounded);
+}
 
 class OutputLineButton : public ListLineButton
 {
@@ -150,12 +167,10 @@ class OutputLineButton : public ListLineButton
     }
 
     char s[32];
-    getLimitNumString(s, sizeof(s), output->min, PREC1,
-                      -LIMITS_MIN_MAX_OFFSET, true);
+    getMinMaxString(s, sizeof(s), output->min, -LIMITS_MIN_MAX_OFFSET);
     lv_label_set_text(min, s);
 
-    getLimitNumString(s, sizeof(s), output->max, PREC1,
-                      +LIMITS_MIN_MAX_OFFSET, true);
+    getMinMaxString(s, sizeof(s), output->max, +LIMITS_MIN_MAX_OFFSET);
     lv_label_set_text(max, s);
 
     getLimitNumString(s, sizeof(s), output->offset, PREC1, 0, true);
