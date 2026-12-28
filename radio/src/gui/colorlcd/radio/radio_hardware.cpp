@@ -46,6 +46,62 @@
 
 #define SET_DIRTY() storageDirty(EE_GENERAL)
 
+static void radioHardwareSubtitle(Window* parent, const char* text)
+{
+  new StaticText(parent, rect_t{}, text, COLOR_THEME_QM_FG_INDEX, FONT(BOLD));
+}
+
+static void styleSetupButtonGroup(SetupButtonGroup* group)
+{
+  auto obj = group->getLvObj();
+  for (uint32_t i = 0; i < lv_obj_get_child_cnt(obj); i += 1) {
+    auto child = lv_obj_get_child(obj, i);
+    if (!lv_obj_check_type(child, &lv_label_class)) {
+      stylePageGroupControl(child);
+    }
+  }
+}
+
+static void styleRadioHardwareObject(lv_obj_t* obj)
+{
+  if (lv_obj_check_type(obj, &lv_label_class)) {
+    lv_obj_set_style_text_color(obj, lv_color_white(), LV_PART_MAIN);
+    return;
+  } else {
+    stylePageGroupControl(obj);
+    if (lv_obj_check_type(obj, &lv_textarea_class)) {
+      lv_obj_set_style_bg_color(obj, lv_color_make(0x28, 0x28, 0x28), LV_PART_MAIN);
+      lv_obj_set_style_bg_opa(obj, LV_OPA_COVER, LV_PART_MAIN);
+      lv_obj_set_style_text_color(obj, lv_color_white(), LV_PART_MAIN);
+    }
+    for (uint32_t gi = 0; gi < lv_obj_get_child_cnt(obj); gi++) {
+      lv_obj_t* gc = lv_obj_get_child(obj, gi);
+      if (lv_obj_check_type(gc, &lv_img_class)) {
+        const void* src = lv_img_get_src(gc);
+        if (lv_img_src_get_type(src) == LV_IMG_SRC_SYMBOL) {
+          const char* sym = (const char*)src;
+          if (strcmp(sym, LV_SYMBOL_DOWN) == 0 || strcmp(sym, LV_SYMBOL_DIRECTORY) == 0) {
+            lv_obj_set_style_bg_color(obj, lv_color_make(0x28, 0x28, 0x28), LV_PART_MAIN);
+            lv_obj_set_style_bg_opa(obj, LV_OPA_COVER, LV_PART_MAIN);
+            lv_obj_set_style_text_color(obj, lv_color_white(), LV_PART_MAIN);
+            lv_obj_set_style_bg_color(obj, lv_color_make(0xFF, 0x8C, 0x00), LV_PART_MAIN | LV_STATE_FOCUSED);
+            lv_obj_set_style_text_color(obj, lv_color_black(), LV_PART_MAIN | LV_STATE_FOCUSED);
+            lv_obj_set_style_img_recolor(gc, lv_color_white(), LV_PART_MAIN);
+            lv_obj_set_style_img_recolor_opa(gc, LV_OPA_COVER, LV_PART_MAIN);
+            lv_obj_set_style_img_recolor(gc, lv_color_black(), LV_PART_MAIN | LV_STATE_FOCUSED);
+            lv_obj_set_style_img_recolor_opa(gc, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_FOCUSED);
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  for (uint32_t i = 0; i < lv_obj_get_child_cnt(obj); i += 1) {
+    styleRadioHardwareObject(lv_obj_get_child(obj, i));
+  }
+}
+
 #if PORTRAIT
 static const lv_coord_t col_dsc[] = {LV_GRID_FR(13), LV_GRID_FR(19),
                                      LV_GRID_TEMPLATE_LAST};
@@ -138,7 +194,7 @@ const static SetupLineDef setupLines[] = {
       new DynamicNumber(DN_UNSIGNED, 
           parent,
           {x + ToggleSwitch::TOGGLE_W + PAD_SMALL, y + PAD_SMALL + 1, 0, 0},
-          [] { return getRTCBatteryVoltage(); }, COLOR_THEME_PRIMARY1_INDEX, PREC2,
+          [] { return getRTCBatteryVoltage(); }, COLOR_THEME_QM_FG_INDEX, PREC2,
           "", "V");
     }
   },
@@ -208,33 +264,56 @@ void RadioHardwarePage::build(Window* window)
   window->setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_TINY);
   window->padBottom(PAD_LARGE);
 
+  Window* pg = window->getParent();
+
+  // FPV dark theme
+  lv_obj_t* win = window->getLvObj();
+  window->setWindowFlag(OPAQUE);
+  lv_obj_set_style_bg_color(win, lv_color_make(0x18, 0x18, 0x18), LV_PART_MAIN);
+  lv_obj_set_style_bg_opa(win, LV_OPA_COVER, LV_PART_MAIN);
+  lv_obj_set_style_bg_grad_dir(win, LV_GRAD_DIR_NONE, LV_PART_MAIN);
+  // Remove gradient from parent (PageGroupBase)
+  if (pg) {
+    lv_obj_t* plv = pg->getLvObj();
+    lv_obj_set_style_bg_color(plv, lv_color_make(0x18, 0x18, 0x18), LV_PART_MAIN);
+    lv_obj_set_style_bg_opa(plv, LV_OPA_COVER, LV_PART_MAIN);
+    lv_obj_set_style_bg_grad_dir(plv, LV_GRAD_DIR_NONE, LV_PART_MAIN);
+    lv_obj_set_style_bg_grad_color(plv, lv_color_make(0x18, 0x18, 0x18), LV_PART_MAIN);
+    lv_obj_set_style_bg_main_stop(plv, 0, LV_PART_MAIN);
+    lv_obj_set_style_bg_grad_stop(plv, 255, LV_PART_MAIN);
+  }
+
   SetupLine::showLines(window, 0, SubPage::EDT_X, padding, setupLines);
 
   FlexGridLayout grid(col_dsc, PAD_TINY);
 
 #if defined(HARDWARE_INTERNAL_MODULE)
-  new Subtitle(window, STR_INTERNALRF);
+  radioHardwareSubtitle(window, STR_INTERNALRF);
   new InternalModuleWindow(window, grid);
 #endif
 
 #if defined(HARDWARE_EXTERNAL_MODULE) && defined(STM32F4)
-  new Subtitle(window, STR_EXTERNALRF);
+  radioHardwareSubtitle(window, STR_EXTERNALRF);
   new ExternalModuleWindow(window, grid);
 #endif
 
 #if defined(BLUETOOTH)
-  new Subtitle(window, STR_BLUETOOTH);
+  radioHardwareSubtitle(window, STR_BLUETOOTH);
   new BluetoothConfigWindow(window, grid);
 #endif
 
-  new Subtitle(window, STR_AUX_SERIAL_MODE);
+  radioHardwareSubtitle(window, STR_AUX_SERIAL_MODE);
   new SerialConfigWindow(window, grid);
 
   // Calibration
   new Subtitle(window, STR_INPUTS);
-  new SetupButtonGroup(window, {0, 0, LCD_W - padding * 2, 0}, BTN_COLS, calibrationButtons);
+  styleSetupButtonGroup(new SetupButtonGroup(window, {0, 0, LCD_W - padding * 2, 0}, BTN_COLS, calibrationButtons));
 
   // Debugs
   new Subtitle(window, STR_DEBUG);
-  new SetupButtonGroup(window, {0, 0, LCD_W - padding * 2, 0}, FS_BTN_COLS, debugButtons);
+  styleSetupButtonGroup(new SetupButtonGroup(window, {0, 0, LCD_W - padding * 2, 0}, FS_BTN_COLS, debugButtons));
+
+  for (uint32_t i = 0; i < lv_obj_get_child_cnt(window->getLvObj()); i += 1) {
+    styleRadioHardwareObject(lv_obj_get_child(window->getLvObj(), i));
+  }
 }

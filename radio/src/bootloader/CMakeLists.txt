@@ -44,20 +44,20 @@ remove_definitions(-DUSB_SERIAL)
 
 if(NOT NO_LTO)
   message("-- Use LTO to compile bootloader")
-  target_compile_options(stm32cube_ll PRIVATE -flto)
-  target_compile_options(stm32usb PRIVATE -flto)
-  target_compile_options(stm32usb_device_bl PRIVATE -flto)
-  target_compile_options(stm32usb_device_fw PRIVATE -flto)
-  target_compile_options(stm32_drivers PRIVATE -flto)
-  target_compile_options(stm32_drivers_w_dbg_fw PRIVATE -flto)
-  target_compile_options(stm32_drivers_w_dbg_bl PRIVATE -flto)
-  target_compile_options(board_bl PRIVATE -flto)
+  foreach(_boot_t stm32cube_ll stm32usb stm32usb_device_bl stm32usb_device_fw
+                 stm32_drivers stm32_drivers_w_dbg_fw stm32_drivers_w_dbg_bl board_bl)
+    if(TARGET ${_boot_t})
+      target_compile_options(${_boot_t} PRIVATE -flto=auto)
+    endif()
+  endforeach()
 endif()
 
 add_executable(bootloader EXCLUDE_FROM_ALL ${BOOTLOADER_SRC})
 add_dependencies(bootloader ${BITMAPS_TARGET})
 
-target_compile_definitions(stm32_drivers_w_dbg_bl PUBLIC BOOT)
+if(TARGET stm32_drivers_w_dbg_bl)
+  target_compile_definitions(stm32_drivers_w_dbg_bl PUBLIC BOOT)
+endif()
 target_compile_definitions(bootloader PUBLIC BOOT)
 target_compile_definitions(board_bl PUBLIC BOOT)
 
@@ -71,6 +71,10 @@ target_link_options(bootloader BEFORE PRIVATE
   -Wl,-Map=bootloader.map,--cref,--no-warn-mismatch,--gc-sections
   -lm --specs=nano.specs
 )
+
+if(NOT NO_LTO)
+  target_link_options(bootloader PRIVATE -flto=auto)
+endif()
 
 if (DEFINED TARGET_EXTRAM_START)
   target_link_options(bootloader PRIVATE

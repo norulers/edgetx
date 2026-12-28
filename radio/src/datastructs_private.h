@@ -704,7 +704,7 @@ static_assert(sizeof(potwarnen_t) * 8 >= MAX_POTS,
   #define TOPBAR_DATA
 #endif
 
-#if defined(PCBHORUS) || defined(PCBTARANIS) || defined(PCBPL18) || defined(PCBST16) || defined(PCBC14)
+#if defined(PCBHORUS) || defined(PCBTARANIS) || defined(PCBPL18) || defined(PCBST16) || defined(PCBC14) || defined(RADIO_AT32F435)
   #define SCRIPT_DATA \
     NOBACKUP(ScriptData scriptsData[MAX_SCRIPTS]);
 #else
@@ -939,6 +939,8 @@ PACK(struct ModelData {
   LayoutPersistentData* getScreenLayoutData(int screenNum);
   WidgetPersistentData* getWidgetData(int screenNum, int zoneNum);
   void removeScreenLayout(int idx);
+  // Exchanges the live main-view configuration with the caller's copy.
+  void swapScreenData(CustomScreenData** screens, TopBarPersistentData* topbar);
 #else
   uint8_t screensType SKIP; /* 2bits per screen (None/Gauges/Numbers/Script) */
   TelemetryScreenData screens[MAX_TELEMETRY_SCREENS];
@@ -995,7 +997,8 @@ PACK(struct ModelData {
   uint8_t modelCustomScriptsDisabled:2 ENUM(ModelOverridableEnable);
   uint8_t modelTelemetryDisabled:2 ENUM(ModelOverridableEnable);
 #if defined(COLORLCD)
-  uint8_t   spare1:2 SKIP;  // padding to 8-bit aligment
+  uint8_t graphicalMixer:1;  // graphical mixer view in the Mixes page
+  uint8_t spare1:1 SKIP;  // padding to 8-bit aligment
 #else
   uint8_t   spare1:4 SKIP;  // padding to 8-bit aligment
 #endif

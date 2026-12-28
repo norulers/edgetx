@@ -21,6 +21,9 @@
 
 #pragma once
 
+#include <string>
+#include <vector>
+
 #include "list_line_button.h"
 #include "pagegroup.h"
 
@@ -33,6 +36,17 @@ class ModelMixesPage : public InputMixPageBase
 
  protected:
   bool showMonitors = false;
+  Window* viewContent = nullptr;
+
+  void buildTraditional(Window* window);
+  void buildGraphical(Window* window);
+  void buildGraphicalChannel(Window* parent, uint8_t channel,
+                             const std::vector<uint8_t>& indices);
+  void rebuildView();
+  void setGraphicalMode(bool enabled);
+  void openMixWizard(int16_t channel, int16_t editIndex = -1);
+  void openTemplateWizard();
+  std::string formatMixSummary(uint8_t index) const;
 
   InputMixGroupBase* getGroupByIndex(uint8_t index) override;
 

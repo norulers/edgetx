@@ -56,7 +56,9 @@ void getCPUUniqueID(char* s)
 #define F42X_REV_3      0x2001
 #define F42X_REV_5      0x2003  // also 4 and B
 
+#ifndef FLASH_BANK2_BASE
 #define FLASH_BANK2_BASE 0x08100000UL
+#endif
 
 static uint32_t getDevId() { return DBGMCU->IDCODE & 0xFFF; }
 static uint32_t getRevId() { return DBGMCU->IDCODE >> 16; }

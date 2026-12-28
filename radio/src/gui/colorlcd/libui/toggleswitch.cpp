@@ -46,6 +46,28 @@ static void switch_constructor(const lv_obj_class_t* class_p, lv_obj_t* obj)
   etx_bg_color(obj, COLOR_THEME_SECONDARY1_INDEX, LV_PART_KNOB);
 
   etx_obj_add_style(obj, styles->disabled, LV_PART_KNOB | LV_STATE_DISABLED);
+
+  // Unified dark UI style: gray track when off, orange track when on,
+  // white knob, orange outline when focused
+  const lv_color_t trackOff = lv_color_make(0x50, 0x50, 0x50);
+  const lv_color_t trackOn = lv_color_make(0xFF, 0x8C, 0x00);
+
+  lv_obj_set_style_border_width(obj, 0, LV_PART_MAIN);
+  lv_obj_set_style_bg_color(obj, trackOff, LV_PART_MAIN);
+  lv_obj_set_style_bg_color(obj, trackOn, LV_PART_MAIN | LV_STATE_CHECKED);
+
+  lv_obj_set_style_border_width(obj, 0, LV_PART_INDICATOR);
+  lv_obj_set_style_bg_color(obj, trackOff, LV_PART_INDICATOR);
+  lv_obj_set_style_bg_color(obj, trackOn,
+                            LV_PART_INDICATOR | LV_STATE_CHECKED);
+
+  lv_obj_set_style_bg_color(obj, lv_color_white(), LV_PART_KNOB);
+
+  lv_obj_set_style_outline_color(obj, trackOn, LV_PART_MAIN | LV_STATE_FOCUSED);
+  lv_obj_set_style_outline_opa(obj, LV_OPA_COVER,
+                               LV_PART_MAIN | LV_STATE_FOCUSED);
+  lv_obj_set_style_outline_pad(obj, 2, LV_PART_MAIN | LV_STATE_FOCUSED);
+  lv_obj_set_style_outline_width(obj, 2, LV_PART_MAIN | LV_STATE_FOCUSED);
 }
 
 static const lv_obj_class_t switch_class = {

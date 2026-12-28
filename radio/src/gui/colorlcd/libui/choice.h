@@ -102,11 +102,13 @@ class Choice : public ChoiceBase
   void setGetValueHandler(std::function<int()> handler);
   void setAvailableHandler(std::function<bool(int)> handler);
 
+  void setSelectionHandler(std::function<void(int)> handler);
+
   unsigned getIndexFromValue(int value) const;
   int getValueFromIndex(int index) const;
 
   virtual void setValue(int val);
-  virtual int getIntValue() const { return _getValue(); }
+  virtual int getIntValue() const { return _getValue ? _getValue() : currentValue; }
 
   std::string getString(int val) { return values[val]; }
 
@@ -123,6 +125,7 @@ class Choice : public ChoiceBase
   std::vector<std::string> values;
   std::function<bool(int)> isValueAvailable;
   std::function<void(Menu *, int, int &)> fillMenuHandler;
+  std::function<void(int)> selectionHandler;
 
   std::string getLabelText() override;
 

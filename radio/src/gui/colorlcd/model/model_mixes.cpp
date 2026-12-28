@@ -24,11 +24,15 @@
 #include <algorithm>
 
 #include "channel_bar.h"
+#include "curves.h"
 #include "dialog.h"
 #include "edgetx.h"
 #include "menu.h"
+#include "mix_wizard.h"
 #include "mixer_edit.h"
 #include "mixes.h"
+#include "static.h"
+#include "strhelpers.h"
 #include "toggleswitch.h"
 
 #define SET_DIRTY()     storageDirty(EE_MODEL)
@@ -114,7 +118,7 @@ class MixGroup : public InputMixGroupBase
   {
     adjustHeight();
 
-    lv_obj_set_pos(label, PAD_TINY, -1);
+    lv_obj_set_pos(label, PAD_TINY, PAD_SMALL);
 
     lv_obj_t* chText = nullptr;
     if (idx >= MIXSRC_FIRST_CH && idx <= MIXSRC_LAST_CH &&
@@ -185,6 +189,7 @@ InputMixGroupBase* ModelMixesPage::getGroupByIndex(uint8_t index)
 InputMixGroupBase* ModelMixesPage::createGroup(Window* form, mixsrc_t src)
 {
   auto group = new MixGroup(form, src);
+  stylePageGroupControl(group->getLvObj());
   if (showMonitors) group->enableMixerMonitor();
   return group;
 }
@@ -192,6 +197,7 @@ InputMixGroupBase* ModelMixesPage::createGroup(Window* form, mixsrc_t src)
 InputMixButtonBase* ModelMixesPage::createLineButton(InputMixGroupBase *group, uint8_t index)
 {
   auto button = new MixLineButton(group, index);
+  stylePageGroupControl(button->getLvObj());
 
   lines.emplace_back(button);
   group->addLine(button);
@@ -373,8 +379,207 @@ void ModelMixesPage::pasteMixAfter(uint8_t dst_idx)
   pasteMix(dst_idx + 1, channel);
 }
 
-void ModelMixesPage::build(Window * window)
+void ModelMixesPage::build(Window* window)
 {
+  // FPV dark theme
+  lv_obj_set_style_bg_color(window->getLvObj(), lv_color_make(0x18, 0x18, 0x18), LV_PART_MAIN);
+  lv_obj_set_style_bg_opa(window->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
+  lv_obj_set_style_text_color(window->getLvObj(), lv_color_white(), LV_PART_MAIN);
+
+  window->setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_TINY);
+
+  auto modeBar = new Window(window, rect_t{});
+  modeBar->setFlexLayout(LV_FLEX_FLOW_ROW, PAD_SMALL);
+  lv_obj_set_width(modeBar->getLvObj(), lv_pct(100));
+  lv_obj_set_height(modeBar->getLvObj(), LV_SIZE_CONTENT);
+  lv_obj_set_style_bg_color(modeBar->getLvObj(), lv_color_make(0x28, 0x28, 0x28), LV_PART_MAIN);
+  lv_obj_set_style_bg_opa(modeBar->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
+  lv_obj_set_style_border_width(modeBar->getLvObj(), 0, LV_PART_MAIN);
+  lv_obj_set_style_radius(modeBar->getLvObj(), 4, LV_PART_MAIN);
+  modeBar->padAll(PAD_SMALL);
+  lv_obj_set_flex_align(modeBar->getLvObj(), LV_FLEX_ALIGN_START,
+                        LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+
+  auto modeLabel = new StaticText(modeBar, rect_t{}, STR_GRAPHICAL_MIXER, COLOR_WHITE_INDEX);
+  lv_obj_set_flex_grow(modeLabel->getLvObj(), 1);
+  lv_obj_set_style_text_color(modeLabel->getLvObj(), lv_color_white(), LV_PART_MAIN);
+  new ToggleSwitch(modeBar, rect_t{},
+                   [=]() -> uint8_t { return g_model.graphicalMixer ? 1 : 0; },
+                   [=](uint8_t value) { setGraphicalMode(value != 0); });
+
+  viewContent = new Window(window, rect_t{0, 0, LV_PCT(100), 0});
+  viewContent->setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_TINY);
+  lv_obj_set_width(viewContent->getLvObj(), lv_pct(100));
+  rebuildView();
+}
+
+void ModelMixesPage::rebuildView()
+{
+  if (!viewContent) return;
+
+  groups.clear();
+  lines.clear();
+  _copyMode = 0;
+  _copySrc = nullptr;
+  form = nullptr;
+  viewContent->clear();
+
+  if (g_model.graphicalMixer)
+    buildGraphical(viewContent);
+  else
+    buildTraditional(viewContent);
+}
+
+void ModelMixesPage::setGraphicalMode(bool enabled)
+{
+  if (g_model.graphicalMixer == enabled) return;
+  g_model.graphicalMixer = enabled;
+  SET_DIRTY();
+  rebuildView();
+}
+
+void ModelMixesPage::openMixWizard(int16_t channel, int16_t editIndex)
+{
+  auto wizard = new MixWizard(channel, editIndex);
+  wizard->onClosing([=]() { rebuildView(); });
+}
+
+void ModelMixesPage::openTemplateWizard()
+{
+  auto wizard = new MixTemplateWizard();
+  wizard->onClosing([=]() { rebuildView(); });
+}
+
+std::string ModelMixesPage::formatMixSummary(uint8_t index) const
+{
+  const MixData* mix = mixAddress(index);
+  char buf[128];
+  char* p = buf;
+  *p = '\0';
+
+  p = strAppend(p, getSourceString(mix->srcRaw));
+  if (mix->name[0]) {
+    p = strAppend(p, " ");
+    p = strAppend(p, mix->name);
+  }
+
+  char val[24];
+  getValueOrSrcVarString(val, sizeof(val), mix->weight, 0, "%");
+  p = strAppend(p, "  ");
+  p = strAppend(p, val);
+
+  if (mix->offset != 0) {
+    getValueOrSrcVarString(val, sizeof(val), mix->offset, 0, "%");
+    p = strAppend(p, " ");
+    p = strAppend(p, val);
+  }
+
+  if (mix->swtch) {
+    p = strAppend(p, "  ");
+    p = strAppend(p, getSwitchPositionName(mix->swtch));
+  }
+
+  if (mix->curve.value) {
+    char curve[24];
+    getCurveRefString(curve, sizeof(curve), mix->curve);
+    p = strAppend(p, "  ");
+    p = strAppend(p, curve);
+  }
+
+  if (mix->mltpx != MLTPX_ADD && index > 0 &&
+      mixAddress(index - 1)->destCh == mix->destCh) {
+    p = strAppend(p, "  ");
+    p = strAppend(p, STR_VMLTPX[mix->mltpx]);
+  }
+
+  return std::string(buf);
+}
+
+void ModelMixesPage::buildGraphicalChannel(Window* parent, uint8_t channel,
+                                           const std::vector<uint8_t>& indices)
+{
+  auto card = new Window(parent, rect_t{});
+  card->setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_TINY);
+  lv_obj_set_width(card->getLvObj(), lv_pct(100));
+  lv_obj_set_height(card->getLvObj(), LV_SIZE_CONTENT);
+  lv_obj_set_style_bg_color(card->getLvObj(), lv_color_make(0x22, 0x22, 0x22), LV_PART_MAIN);
+  lv_obj_set_style_bg_opa(card->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
+  lv_obj_set_style_radius(card->getLvObj(), 6, LV_PART_MAIN);
+  lv_obj_set_style_border_width(card->getLvObj(), 1, LV_PART_MAIN);
+  lv_obj_set_style_border_color(card->getLvObj(), lv_color_make(0x3A, 0x3A, 0x3A), LV_PART_MAIN);
+  lv_obj_set_style_pad_all(card->getLvObj(), PAD_SMALL, LV_PART_MAIN);
+  lv_obj_set_style_pad_row(card->getLvObj(), PAD_TINY, LV_PART_MAIN);
+
+  auto header = new Window(card, rect_t{});
+  header->setFlexLayout(LV_FLEX_FLOW_ROW, PAD_SMALL);
+  lv_obj_set_width(header->getLvObj(), lv_pct(100));
+  lv_obj_set_height(header->getLvObj(), EdgeTxStyles::UI_ELEMENT_HEIGHT);
+  lv_obj_set_style_pad_all(header->getLvObj(), PAD_ZERO, LV_PART_MAIN);
+  lv_obj_set_flex_align(header->getLvObj(), LV_FLEX_ALIGN_START,
+                        LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+
+  std::string title(getSourceString(MIXSRC_FIRST_CH + channel));
+  if (g_model.limitData[channel].name[0]) {
+    title += " ";
+    title += g_model.limitData[channel].name;
+  }
+  auto chLabel = new StaticText(header, rect_t{}, title.c_str(), COLOR_WHITE_INDEX);
+  lv_obj_set_flex_grow(chLabel->getLvObj(), 1);
+  lv_obj_set_style_text_color(chLabel->getLvObj(),
+                              lv_color_make(0xFF, 0x8C, 0x00), LV_PART_MAIN);
+
+  auto addBtn = new TextButton(header, rect_t{}, LV_SYMBOL_PLUS, [=]() {
+    openMixWizard(channel, -1);
+    return 0;
+  });
+  lv_obj_set_size(addBtn->getLvObj(), EdgeTxStyles::UI_ELEMENT_HEIGHT,
+                  EdgeTxStyles::UI_ELEMENT_HEIGHT);
+  stylePageGroupControl(addBtn->getLvObj());
+
+  for (uint8_t index : indices) {
+    auto row = new TextButton(card, rect_t{}, formatMixSummary(index), [=]() {
+      openMixWizard(channel, index);
+      return 0;
+    });
+    lv_obj_set_width(row->getLvObj(), lv_pct(100));
+    lv_obj_set_height(row->getLvObj(), EdgeTxStyles::UI_ELEMENT_HEIGHT);
+    row->setFont(FONT_XS_INDEX);
+    stylePageGroupControl(row->getLvObj());
+  }
+}
+
+void ModelMixesPage::buildGraphical(Window* window)
+{
+  window->setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_TINY);
+
+  auto addBtn = new TextButton(window, rect_t{}, STR_MIX_WIZARD, [=]() {
+    openTemplateWizard();
+    return 0;
+  });
+  lv_obj_set_width(addBtn->getLvObj(), lv_pct(100));
+  lv_obj_set_height(addBtn->getLvObj(), EdgeTxStyles::UI_ELEMENT_HEIGHT);
+  stylePageGroupControl(addBtn->getLvObj());
+  lv_group_focus_obj(addBtn->getLvObj());
+
+  for (uint8_t ch = 0; ch < MAX_OUTPUT_CHANNELS; ch++) {
+    std::vector<uint8_t> indices;
+    for (uint8_t i = 0; i < MAX_MIXERS; i++) {
+      MixData* mix = mixAddress(i);
+      if (is_memclear(mix, sizeof(MixData))) continue;
+      if (mix->destCh == ch) indices.push_back(i);
+    }
+    if (indices.empty()) continue;
+    buildGraphicalChannel(window, ch, indices);
+  }
+}
+
+void ModelMixesPage::buildTraditional(Window * window)
+{
+  // FPV dark theme
+  lv_obj_set_style_bg_color(window->getLvObj(), lv_color_make(0x18, 0x18, 0x18), LV_PART_MAIN);
+  lv_obj_set_style_bg_opa(window->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
+  lv_obj_set_style_text_color(window->getLvObj(), lv_color_white(), LV_PART_MAIN);
+
   window->setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_TINY);
 
   form = new Window(window, rect_t{0, 0, ListLineButton::GRP_W, LV_SIZE_CONTENT});
@@ -384,11 +589,15 @@ void ModelMixesPage::build(Window * window)
   box->padAll(PAD_TINY);
   box->setFlexLayout(LV_FLEX_FLOW_ROW, PAD_SMALL);
   box->padLeft(PAD_MEDIUM);
+  lv_obj_set_width(box->getLvObj(), lv_pct(100));
 
   auto box_obj = box->getLvObj();
+  stylePageGroupControl(box_obj);
   lv_obj_set_style_flex_cross_place(box_obj, LV_FLEX_ALIGN_CENTER, 0);
 
-  new StaticText(box, rect_t{}, STR_SHOW_MIXER_MONITORS);
+  auto monitorLabel = new StaticText(box, rect_t{}, STR_SHOW_MIXER_MONITORS);
+  lv_obj_set_width(monitorLabel->getLvObj(), LV_SIZE_CONTENT);
+  lv_obj_set_height(monitorLabel->getLvObj(), LV_SIZE_CONTENT);
   new ToggleSwitch(
       box, rect_t{}, [=]() { return showMonitors; },
       [=](uint8_t val) { enableMonitors(val); });
@@ -398,6 +607,7 @@ void ModelMixesPage::build(Window * window)
     return 0;
   });
   auto btn_obj = btn->getLvObj();
+  stylePageGroupControl(btn_obj);
   lv_obj_set_width(btn_obj, lv_pct(100));
   lv_group_focus_obj(btn_obj);
 

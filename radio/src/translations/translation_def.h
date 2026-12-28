@@ -134,7 +134,7 @@
 
 #define TR_VCELLINDEX               SA11(TR_VCELLINDEX)
 
-#define TR_AUX_SERIAL_MODES         SA11(TR_AUX_SERIAL_MODES)
+#define TR_AUX_SERIAL_MODES         SA12(TR_AUX_SERIAL_MODES)
 
 #define TR_VFORMULAS                SA9(TR_VFORMULAS)
 #define TR_FS_COLOR_LIST            SA9(TR_FS_COLOR_LIST)
@@ -234,6 +234,20 @@
 #define TR_IMU_VSRCRAW              SA3(TR_IMU_VSRCRAW)
 
 #define TR_EXIT_BTN     BUTTON(TR_EXIT)
+#define TR_SRC_BTN      "SRC"
+#define TR_MAIN_MENU_TOOLS TR_QM_TOOLS
+#define TR_GRAPHICAL_MIXER "Graphical Mixer"
+#define TR_MIX_WIZARD   "Mix Wizard"
+#define TR_MIX_SUMMARY  "Mix Summary"
+#define TR_MIX_WIZARD_TYPE "Aircraft Type"
+#define TR_MIX_WIZARD_CONFIG "Aircraft Setup"
+#define TR_MIX_WIZARD_CHANNELS "Channel Assignment"
+#define TR_MIX_WIZARD_OVERWRITE "Replace all existing mixes with this setup?"
+#define TR_MIX_WIZARD_AUTO_ASSIGN "Auto Assign Channels"
+#define TR_MIX_WIZARD_AUX1 "Aux 1"
+#define TR_MIX_WIZARD_AUX2 "Aux 2"
+#define TR_MIX_WIZARD_AUX3 "Aux 3"
+#define TR_MIX_WIZARD_AUX4 "Aux 4"
 #define TR_MAIN_VIEW_1  TR_MAIN_VIEW_X "1"
 #define TR_MAIN_VIEW_2  TR_MAIN_VIEW_X "2"
 #define TR_MAIN_VIEW_3  TR_MAIN_VIEW_X "3"
